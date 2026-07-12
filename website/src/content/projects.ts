@@ -5,6 +5,13 @@ export interface ProjectSystemSection {
   description: string;
 }
 
+export interface ProjectEvidence {
+  caption: string;
+  decisions: readonly { title: string; description: string }[];
+  facts: readonly { label: string; value: string }[];
+  kind: "planning-flow";
+}
+
 export interface ProjectRecord {
   slug: string;
   index: string;
@@ -15,6 +22,7 @@ export interface ProjectRecord {
   detailIntroduction: string;
   challenge: string;
   approach: string;
+  evidence: ProjectEvidence;
   systemSections: readonly ProjectSystemSection[];
   currentState: string;
   nextSteps: readonly string[];
@@ -38,11 +46,44 @@ const projectRecords = [
       "A traceable planning workflow that connects structured product inputs, deterministic requirement logic, review outputs, assumptions, and human confirmation.",
     eyebrow: "Project record / compliance systems",
     detailIntroduction:
-      "This case-study record outlines a structured planning system for turning product inputs into a reviewable draft compliance plan. It covers the workflow model, its traceable system parts, and the controls retained for future public-safe interface and implementation material.",
+      "The planning system converts product facts and rule applicability into a reviewable draft plan while keeping assumptions, missing inputs, and the human confirmation step visible throughout.",
     challenge:
       "Compliance planning requires structured product inputs, rule applicability, traceable outputs, assumptions, and human review. Relevant information may be distributed across documents and reviewer knowledge, so the project focuses on making the planning workflow more structured and reviewable.",
     approach:
       "The approach starts with structured Product DNA inputs and deterministic applicability logic, then groups results into requirement packages and reviewable draft outputs. Assumptions and missing inputs remain visible, with human review serving as the final confirmation step.",
+    evidence: {
+      kind: "planning-flow",
+      caption:
+        "Sanitized decision-flow model showing how product facts, deterministic logic, and human review remain traceable in the planning workflow.",
+      facts: [
+        { label: "Input scope", value: "Structured product and market facts" },
+        {
+          label: "System scope",
+          value: "6 connected planning and review areas",
+        },
+        {
+          label: "Decision boundary",
+          value: "Draft output requires human confirmation",
+        },
+      ],
+      decisions: [
+        {
+          title: "Structure inputs before rules",
+          description:
+            "Use explicit Product DNA fields so the planning context is visible before a rule path is evaluated.",
+        },
+        {
+          title: "Keep assumptions in the output",
+          description:
+            "Carry uncertainty and incomplete information forward rather than hiding it behind an apparently final plan.",
+        },
+        {
+          title: "Make review a system boundary",
+          description:
+            "Treat human confirmation as a required control, not a postscript to an automated recommendation.",
+        },
+      ],
+    },
     systemSections: [
       {
         title: "Product inputs",
