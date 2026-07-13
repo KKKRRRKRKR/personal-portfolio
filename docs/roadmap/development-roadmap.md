@@ -10,6 +10,14 @@ Build in small, reviewable increments that produce durable value at every stage.
 
 Each phase should have a clear completion boundary, maintain a deployable website where applicable, and avoid coupling portfolio presentation to unstable project internals. New features are introduced only when they improve professional communication, project understanding, or maintainability.
 
+## Current Implementation Rebaseline
+
+The repository has completed the website foundation, the shared `Engineering Evidence Editorial` visual system, and the core pages in the approved current navigation scope: Home, About, Projects, and Contact. The Compliance Plan Generator also has a project-detail route. Technical Notes and Resume remain reserved routes and future work rather than active navigation destinations.
+
+Phase 4 prepares the reusable project and tool architecture and the first public deployment.
+
+The Compliance Plan Generator remains in active development. It is not a Phase 4 public-deployment deliverable and must not be presented as complete.
+
 ## Phase Breakdown
 
 ### Phase 0 - Vision and Visual Direction
@@ -26,7 +34,7 @@ Established the repository structure for `website/`, `projects/`, `docs/`, and `
 
 ### Phase 2 - Architecture Design
 
-**Status:** In progress; complete when this roadmap is approved.
+**Status:** Completed
 
 Define the long-term architecture, information architecture, visual design system, and delivery roadmap that guide implementation decisions.
 
@@ -34,26 +42,31 @@ Define the long-term architecture, information architecture, visual design syste
 
 ### Phase 3 - Website Foundation Implementation
 
+**Status:** Completed locally; preview and production deployment remain future Phase 4 work.
+
 Create the static-first website foundation inside `website/`.
 
 - Initialize Next.js inside `website/`.
 - Configure TypeScript, Tailwind CSS, and the MDX foundation.
 - Establish linting, formatting, and the base directory structure.
 - Validate local development and production builds.
-- Configure an initial Vercel preview deployment.
+- Prepare the application for a later preview deployment.
 
-**Completion criteria:** The website starts locally, passes linting and formatting checks, produces a validated production build, and has a working Vercel preview deployment.
+**Completion criteria:** The website starts locally, passes linting, formatting, and type checks, and produces a validated production build. Preview and production deployment are not required for historical Phase 3 completion.
 
 ### Phase 4 - Core Pages and Design System
+
+**Status:** Completed for the approved current navigation scope; Technical Notes and Resume remain reserved future work.
 
 Implement the approved visual system and the core portfolio experience.
 
 - Build shared navigation and footer.
-- Implement Home, About, Projects index, Technical Notes index, Resume, and Contact pages.
+- Implement Home, About, Projects, and Contact in the approved shared navigation.
+- Keep Technical Notes and Resume as reserved routes for later work.
 - Add responsive behavior and an accessibility foundation.
 - Apply the approved visual design system consistently.
 
-**Completion criteria:** Every core route is reachable through shared navigation, responsive at supported sizes, aligned with the design system, and verified for baseline keyboard access, contrast, and semantic structure.
+**Completion criteria:** Home, About, Projects, and Contact are reachable through shared navigation, responsive at supported sizes, aligned with the design system, and verified for baseline keyboard access, contrast, and semantic structure. Technical Notes and Resume are not required in navigation for this phase to be complete.
 
 ### Phase 5 - Project Case Studies
 
@@ -99,9 +112,9 @@ Operate the portfolio as a maintained professional record rather than a one-time
 
 ## MVP Definition
 
-The minimum viable portfolio is reached after Phase 6. It is a publicly deployed, responsive, and accessible website that presents a clear professional introduction; navigation to Home, About, Projects, Technical Notes, Resume, and Contact; the Compliance Plan Generator case study; a concise resume; and working contact paths.
+The public MVP is a deployed, responsive, and accessible portfolio with Home, About, Projects, and Contact in the approved navigation and the `Engineering Evidence Editorial` visual system. It presents the Compliance Plan Generator as a project in active development and uses only approved public contact paths.
 
-The MVP must use the defined visual system, load reliably as a static-first site, and provide enough technical evidence for a hiring manager or engineering peer to evaluate the work without requiring a live product demonstration. Interactive tools, extensive filtering, and additional content are post-MVP enhancements.
+The MVP does not require the Compliance Plan Generator to be deployed or complete, and it does not require Technical Notes or Resume to be active navigation items. Technical Notes, Resume, additional case studies, and CPG public tooling remain later expansion work.
 
 ## Project Migration Strategy
 
@@ -113,9 +126,9 @@ Migration is complete when the project directory remains independently understan
 
 ## Deployment Milestone
 
-Vercel preview deployment begins in Phase 3, once the website foundation can be built and run locally. Preview deployments support implementation review before public release.
+The Compliance Plan Generator does not need to be complete or deployed for that release.
 
-Production deployment and custom-domain configuration belong to Phase 6, after the core website and both project case studies are complete. The production release includes metadata and social previews plus responsive, accessibility, browser, performance, and link review. Subsequent deployments should remain incremental and reversible through GitHub history and Vercel previews.
+Preview and production hosting will be decided in Phase 4. Every deployment must remain incremental, validated, recorded, and reversible through versioned artifacts and Git history.
 
 ## Long-Term Maintenance Approach
 
