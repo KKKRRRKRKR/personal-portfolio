@@ -15,6 +15,15 @@ export interface ProjectEvidence {
   facts: readonly { label: string; value: string }[];
 }
 
+export interface ProjectEvidenceFigure {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  caption?: string;
+  disclosure?: string;
+}
+
 type DestinationPresentation = {
   label?: string;
   accessibilityDescription?: string;
@@ -69,6 +78,8 @@ export type ProjectVisual =
       kind: "image";
       src: string;
       alt: string;
+      width: number;
+      height: number;
       caption?: string;
       disclosure?: string;
       source?: string;
@@ -85,6 +96,7 @@ interface ProjectCaseStudyContent {
   challenge: string;
   approach: string;
   evidence: ProjectEvidence;
+  interfaceEvidence?: readonly ProjectEvidenceFigure[];
   systemSections: readonly ProjectSystemSection[];
   currentState: string;
   nextSteps: readonly string[];
