@@ -6,12 +6,11 @@
 - Provider: GitHub Pages
 - Production URL: `https://kkkrrrkrkr.github.io/personal-portfolio/`
 - Source branch: `main`
-- Production commit: pending promotion
 - Pull request: `#1`
-- GitHub Pages deployment ID: pending promotion
-- Production deployment timestamp: pending promotion
-
-This record is prepared before promotion. Pending deployment fields must be completed from the successful `main` workflow and actual public smoke test.
+- GitHub Pages deployment ID: `5460619439`
+- Deployment created: `2026-07-15T16:35:09Z`
+- Deployment succeeded: `2026-07-15T16:35:24Z`
+- Public browser smoke completed: `2026-07-15T16:37:06Z`
 
 ## Released scope
 
@@ -28,14 +27,16 @@ This record is prepared before promotion. Pending deployment fields must be comp
 - Production `robots.txt`: allow crawling and advertise the sitemap
 - No analytics, telemetry, backend, CMS, account, private contact destination, or CPG live tool
 
-## Pre-promotion validation
+## Production validation
 
 - Locked install, formatting, typecheck, lint, production export, packaging, and deployment validator: passed
 - Preview and production context builds: passed
 - Browser sweep at 1440, 1280, 1024, 768, and 390 CSS pixels: passed
 - Mobile menu, keyboard focus, direct routes, and not-found document: passed
-- Preview public smoke: passed with zero console errors, runtime exceptions, failed requests, or external runtime requests
+- Production public smoke: passed with zero console errors, runtime exceptions, failed requests, or external runtime requests
 - CPG has no external destination and no completed-product claim
+- Production Portfolio metadata is `index, follow`; `robots.txt` allows crawling and advertises the production sitemap
+- All required public routes returned HTTP 200
 
 ## Rollback
 
