@@ -1,0 +1,330 @@
+import { spawn } from "node:child_process";
+import { createServer } from "node:http";
+import {
+  mkdtemp,
+  mkdir,
+  readFile,
+  rm,
+  stat,
+  writeFile,
+} from "node:fs/promises";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import process from "node:process";
+
+const repositoryRoot = process.cwd();
+const outDirectory = path.join(repositoryRoot, "website", "out");
+const qaDirectory = path.join(repositoryRoot, ".phase4-qa");
+const basePath = "/personal-portfolio";
+const serverPort = 4173;
+const browserPort = 9225;
+const origin = `http://127.0.0.1:${serverPort}`;
+const chromePath =
+  process.env.CHROME_PATH ??
+  "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe";
+const browserProfile = await mkdtemp(path.join(tmpdir(), "phase4-chrome-"));
+
+const mimeTypes = new Map([
+  [".css", "text/css; charset=utf-8"],
+  [".html", "text/html; charset=utf-8"],
+  [".js", "text/javascript; charset=utf-8"],
+  [".json", "application/json; charset=utf-8"],
+  [".png", "image/png"],
+  [".txt", "text/plain; charset=utf-8"],
+  [".xml", "application/xml; charset=utf-8"],
+]);
+
+function assert(condition, message) {
+  if (!condition) {
+    throw new Error(message);
+  }
+}
+
+async function resolveRequest(requestUrl) {
+  const requestPath = decodeURIComponent(new URL(requestUrl, origin).pathname);
+  if (!requestPath.startsWith(`${basePath}/`) && requestPath !== basePath) {
+    return { file: path.join(outDirectory, "404.html"), statusCode: 404 };
+  }
+
+  const relativePath = requestPath.slice(basePath.length).replace(/^\/+/, "");
+  let file = path.resolve(outDirectory, relativePath || "index.html");
+  assert(file.startsWith(outDirectory), "Request escaped the static root.");
+
+  try {
+    const fileStat = await stat(file);
+    if (fileStat.isDirectory()) {
+      file = path.join(file, "index.html");
+    }
+    await stat(file);
+    return { file, statusCode: 200 };
+  } catch {
+    return { file: path.join(outDirectory, "404.html"), statusCode: 404 };
+  }
+}
+
+const server = createServer(async (request, response) => {
+  try {
+    const { file, statusCode } = await resolveRequest(request.url ?? "/");
+    const body = await readFile(file);
+    response.writeHead(statusCode, {
+      "Content-Type":
+        mimeTypes.get(path.extname(file)) ?? "application/octet-stream",
+      "Cache-Control": "no-store",
+    });
+    response.end(body);
+  } catch (error) {
+    response.writeHead(500, { "Content-Type": "text/plain; charset=utf-8" });
+    response.end(String(error));
+  }
+});
+
+await new Promise((resolve) => server.listen(serverPort, "127.0.0.1", resolve));
+await mkdir(qaDirectory, { recursive: true });
+
+const browser = spawn(
+  chromePath,
+  [
+    "--headless=new",
+    "--disable-gpu",
+    "--hide-scrollbars",
+    "--no-first-run",
+    "--no-default-browser-check",
+    `--remote-debugging-port=${browserPort}`,
+    `--user-data-dir=${browserProfile}`,
+    "about:blank",
+  ],
+  { stdio: "ignore", windowsHide: true },
+);
+
+const delay = (milliseconds) =>
+  new Promise((resolve) => setTimeout(resolve, milliseconds));
+
+async function createTarget() {
+  for (let attempt = 0; attempt < 40; attempt += 1) {
+    try {
+      const response = await fetch(
+        `http://127.0.0.1:${browserPort}/json/new?${encodeURIComponent("about:blank")}`,
+        { method: "PUT" },
+      );
+      if (response.ok) {
+        return response.json();
+      }
+    } catch {
+      // Chrome is still starting.
+    }
+    await delay(250);
+  }
+  throw new Error("Chrome DevTools endpoint did not become available.");
+}
+
+const target = await createTarget();
+const socket = new WebSocket(target.webSocketDebuggerUrl);
+await new Promise((resolve, reject) => {
+  socket.addEventListener("open", resolve, { once: true });
+  socket.addEventListener("error", reject, { once: true });
+});
+
+let commandId = 0;
+const pending = new Map();
+const listeners = new Map();
+const consoleErrors = [];
+const runtimeErrors = [];
+const failedRequests = [];
+const externalRequests = [];
+
+socket.addEventListener("message", (event) => {
+  const message = JSON.parse(event.data);
+  if (message.id) {
+    const request = pending.get(message.id);
+    if (!request) return;
+    pending.delete(message.id);
+    if (message.error) request.reject(new Error(message.error.message));
+    else request.resolve(message.result);
+    return;
+  }
+
+  if (
+    message.method === "Runtime.consoleAPICalled" &&
+    message.params.type === "error"
+  ) {
+    consoleErrors.push(message.params);
+  }
+  if (message.method === "Runtime.exceptionThrown") {
+    runtimeErrors.push(message.params);
+  }
+  if (message.method === "Network.loadingFailed") {
+    failedRequests.push(message.params);
+  }
+  if (message.method === "Network.requestWillBeSent") {
+    const url = message.params.request.url;
+    if (!url.startsWith(origin) && !/^(?:data|blob):/.test(url)) {
+      externalRequests.push(url);
+    }
+  }
+
+  for (const listener of listeners.get(message.method) ?? []) {
+    listener(message.params);
+  }
+});
+
+function send(method, params = {}) {
+  const id = ++commandId;
+  socket.send(JSON.stringify({ id, method, params }));
+  return new Promise((resolve, reject) => pending.set(id, { resolve, reject }));
+}
+
+function once(method, timeout = 15000) {
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => {
+      listeners.set(
+        method,
+        (listeners.get(method) ?? []).filter((item) => item !== handler),
+      );
+      reject(new Error(`Timed out waiting for ${method}.`));
+    }, timeout);
+    const handler = (params) => {
+      clearTimeout(timer);
+      listeners.set(
+        method,
+        (listeners.get(method) ?? []).filter((item) => item !== handler),
+      );
+      resolve(params);
+    };
+    listeners.set(method, [...(listeners.get(method) ?? []), handler]);
+  });
+}
+
+async function evaluate(expression) {
+  const result = await send("Runtime.evaluate", {
+    expression,
+    awaitPromise: true,
+    returnByValue: true,
+  });
+  if (result.exceptionDetails) {
+    throw new Error(result.exceptionDetails.text);
+  }
+  return result.result.value;
+}
+
+async function setViewport(width, height) {
+  await send("Emulation.setDeviceMetricsOverride", {
+    width,
+    height,
+    deviceScaleFactor: 1,
+    mobile: false,
+  });
+}
+
+async function navigate(relativeUrl) {
+  const loaded = once("Page.loadEventFired");
+  await send("Page.navigate", { url: `${origin}${basePath}${relativeUrl}` });
+  await loaded;
+  await delay(250);
+}
+
+async function screenshot(name) {
+  const result = await send("Page.captureScreenshot", {
+    format: "png",
+    captureBeyondViewport: false,
+  });
+  await writeFile(
+    path.join(qaDirectory, name),
+    Buffer.from(result.data, "base64"),
+  );
+}
+
+try {
+  await send("Page.enable");
+  await send("Runtime.enable");
+  await send("Network.enable");
+
+  const portfolioRoutes = [
+    "/",
+    "/about/",
+    "/projects/",
+    "/contact/",
+    "/projects/compliance-plan-generator/",
+    "/technical-notes/",
+    "/resume/",
+  ];
+  const portfolioWidths = [1440, 1280, 1024, 768, 390];
+
+  for (const width of portfolioWidths) {
+    await setViewport(width, width === 390 ? 844 : 900);
+    for (const route of portfolioRoutes) {
+      await navigate(route);
+      const state = await evaluate(`({
+        hasHeading: Boolean(document.querySelector('h1')),
+        overflow: document.documentElement.scrollWidth > window.innerWidth + 1,
+        imagesReady: [...document.images]
+          .filter(image => image.loading !== 'lazy')
+          .every(image => image.complete && image.naturalWidth > 0),
+        title: document.title
+      })`);
+      assert(state.hasHeading, `${route} has no h1 at ${width}px.`);
+      assert(
+        !state.overflow,
+        `${route} has page-level overflow at ${width}px.`,
+      );
+      assert(state.imagesReady, `${route} has a broken image at ${width}px.`);
+    }
+  }
+
+  await setViewport(390, 844);
+  await navigate("/");
+  await evaluate(
+    `document.querySelector('.primary-nav__mobile button')?.click()`,
+  );
+  await delay(200);
+  const menuOpened = await evaluate(`(() => {
+    const button = document.querySelector('.primary-nav__mobile button');
+    return button?.getAttribute('aria-expanded') === 'true' &&
+      Boolean(document.querySelector('#mobile-navigation-list a[href*="/projects/"]'));
+  })()`);
+  assert(menuOpened, "Portfolio mobile navigation did not open correctly.");
+  await screenshot("portfolio-mobile-390.png");
+
+  await setViewport(1440, 900);
+
+  await navigate("/missing-route/");
+  assert(
+    await evaluate(`document.body.textContent.includes('Page not found')`),
+    "Static not-found response is missing.",
+  );
+
+  assert(consoleErrors.length === 0, `Console errors: ${consoleErrors.length}`);
+  assert(
+    runtimeErrors.length === 0,
+    `Runtime exceptions: ${runtimeErrors.length}`,
+  );
+  assert(
+    failedRequests.length === 0,
+    `Failed requests: ${failedRequests.length}`,
+  );
+  assert(
+    externalRequests.length === 0,
+    `External requests: ${externalRequests.join(", ")}`,
+  );
+
+  const report = {
+    checkedAt: new Date().toISOString(),
+    portfolioRoutes,
+    portfolioWidths,
+    consoleErrors: consoleErrors.length,
+    runtimeErrors: runtimeErrors.length,
+    failedRequests: failedRequests.length,
+    externalRequests: externalRequests.length,
+  };
+  await writeFile(
+    path.join(qaDirectory, "browser-smoke.json"),
+    `${JSON.stringify(report, null, 2)}\n`,
+    "utf8",
+  );
+  process.stdout.write(`${JSON.stringify(report, null, 2)}\n`);
+} finally {
+  socket.close();
+  browser.kill();
+  await new Promise((resolve) => server.close(resolve));
+  await delay(500);
+  await rm(browserProfile, { recursive: true, force: true }).catch(() => {});
+}
