@@ -1,0 +1,50 @@
+# Phase 4 Deployment Architecture
+
+## Decision
+
+Phase 4 uses GitHub Pages for the XG Portfolio. GitHub is the only already-authenticated static host available in the release environment: the repository is public, the connected account has administration and push permission, and neither Vercel nor Cloudflare has an installed CLI, repository configuration, or local authentication state.
+
+The generated HTTPS site is:
+
+- Portfolio: `https://kkkrrrkrkr.github.io/personal-portfolio/`
+
+No custom domain is used in Phase 4.
+
+## Preview and production model
+
+GitHub Pages does not provide generally available pull-request preview URLs. The Phase branch therefore deploys an early release-candidate build to the provider URL with `NEXT_PUBLIC_DEPLOYMENT_CONTEXT=preview`. After the Phase pull request is merged, the same technical target is promoted by the `main` build with `NEXT_PUBLIC_DEPLOYMENT_CONTEXT=production`.
+
+The contexts differ as follows:
+
+| Surface          | Preview                                                            | Production                                                                |
+| ---------------- | ------------------------------------------------------------------ | ------------------------------------------------------------------------- |
+| Portfolio robots | `noindex, nofollow`; `robots.txt` disallows all                    | `index, follow`; `robots.txt` allows all and publishes the sitemap        |
+| URL              | Provider URL                                                       | Same provider URL after `main` promotion                                  |
+
+Only the successful deployment at a given time is served. There is no duplicate indexed Portfolio preview.
+
+## Routing and static assets
+
+The Next.js application retains `output: "export"` and trailing-slash routes. GitHub Pages builds use `/personal-portfolio` as `basePath` and `assetPrefix`; local development retains an empty base path. Public evidence image paths are derived from the same build configuration rather than hard-coded provider paths.
+
+Every Portfolio route exports a directory `index.html`, so direct refresh works on Pages. The export includes the generated 404 document, `robots.txt`, `sitemap.xml`, and `.nojekyll`. The build remains serverless and requires no CMS, database, API, or runtime package.
+
+GitHub Pages controls response caching. Next.js immutable assets are content-hashed.
+
+## Security and privacy
+
+GitHub Pages does not support repository-defined per-path response headers, so this architecture cannot truthfully claim custom `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, `X-Frame-Options`, or `frame-ancestors` response headers. The Portfolio emits `strict-origin-when-cross-origin` referrer metadata. External new-tab links use `noopener noreferrer`.
+
+## Deployment workflow
+
+`.github/workflows/deploy-pages.yml` validates pushes, pull requests, and manual runs. It installs the locked dependency tree, runs formatting, type, lint, static build, packaging, and release validation. Pushes to the Phase branch or `main` also upload and deploy the Pages artifact. The `github-pages` environment serializes deployments.
+
+## Rollback
+
+Portfolio rollback means redeploying the static export from a recorded Git commit. Detailed commands are in [Rollback](../runbooks/rollback.md).
+
+## Accepted limitations
+
+- GitHub Pages uses one provider URL for the Phase preview and production promotion.
+- Response security headers are provider-controlled.
+- Custom-domain work and analytics remain deferred.
