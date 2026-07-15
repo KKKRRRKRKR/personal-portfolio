@@ -2,10 +2,11 @@
 
 ## Purpose
 
-Build the noindex preview context for local verification.
+Reproduce the noindex preview context locally or in pull-request validation. The temporary Phase-branch Pages deployment used for the Phase 4 release has been retired so a feature-branch push cannot overwrite production.
 
 ## Preconditions
 
+- Pull request targets `main`, or a local branch is checked out for equivalent validation.
 - Worktree is clean after the intended commits.
 - The GitHub Pages workflow is enabled for the repository.
 
@@ -31,6 +32,10 @@ From the repository root, run the browser-equivalent checks:
 node scripts/browser-smoke.mjs
 ```
 
+## Validate through a pull request
+
+Open or update a pull request targeting `main`. `.github/workflows/deploy-pages.yml` builds and validates the preview context but does not upload or deploy it. GitHub Pages is the production target only; use the local static output for visual preview unless a future architecture explicitly provisions an isolated preview host.
+
 ## Required local preview checks
 
 Open the locally served preview and confirm:
@@ -39,4 +44,4 @@ Open the locally served preview and confirm:
 - Home, About, Projects, Contact, CPG detail, reserved routes, and an unknown route respond as documented.
 - No employer branding, private contact details, or unexpected external runtime requests appear.
 
-Record the preview validation result and any build or environment failure.
+Record the validation workflow identity and local preview results without calling them a public deployment.

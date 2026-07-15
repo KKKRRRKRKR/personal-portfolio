@@ -14,7 +14,9 @@ Each phase should have a clear completion boundary, maintain a deployable websit
 
 The repository has completed the website foundation, the shared `Engineering Evidence Editorial` visual system, and the core pages in the approved current navigation scope: Home, About, Projects, and Contact. The Compliance Plan Generator also has a project-detail route. Technical Notes and Resume remain reserved routes and future work rather than active navigation destinations.
 
-Phase 4 prepares the reusable project and tool architecture and the first public deployment.
+The [Phase 4 production release](../releases/portfolio-phase-4-production.md) established the reusable project/tool architecture and validated the first public deployment.
+
+Production is available at `https://kkkrrrkrkr.github.io/personal-portfolio/`.
 
 The Compliance Plan Generator remains in active development. It is not a Phase 4 public-deployment deliverable and must not be presented as complete.
 
@@ -42,7 +44,7 @@ Define the long-term architecture, information architecture, visual design syste
 
 ### Phase 3 - Website Foundation Implementation
 
-**Status:** Completed locally; preview and production deployment remain future Phase 4 work.
+**Status:** Completed locally in Phase 3 and subsequently deployed through the completed rebaselined Phase 4 release.
 
 Create the static-first website foundation inside `website/`.
 
@@ -70,6 +72,8 @@ Implement the approved visual system and the core portfolio experience.
 
 ### Phase 5 - Project Case Studies
 
+**Status:** Partially complete. The Compliance Plan Generator is public and its case study remains in preparation.
+
 Integrate engineering projects through a consistent public case-study model.
 
 - Define project metadata and MDX content model.
@@ -80,9 +84,11 @@ Integrate engineering projects through a consistent public case-study model.
 
 ### Phase 6 - Production Deployment
 
+**Status:** Completed for the public MVP through GitHub Pages. A custom domain remains optional future work.
+
 Release the core portfolio and case studies as the public MVP.
 
-- Configure production Vercel deployment from the main branch.
+- Configure production deployment from the main branch.
 - Connect the custom domain when available.
 - Add production metadata and social previews.
 - Complete responsive, accessibility, browser, performance, and link reviews.
@@ -90,6 +96,8 @@ Release the core portfolio and case studies as the public MVP.
 **Completion criteria:** The main branch deploys successfully to the production domain, the core site and approved case studies are publicly available, and the release review has no unresolved critical issues.
 
 ### Phase 7 - Interactive Engineering Tool Integration
+
+**Status:** Deferred for the Compliance Plan Generator pending its separate public-demo gate.
 
 Add selected interactive engineering experiences without weakening the static-first editorial site.
 
@@ -126,9 +134,7 @@ Migration is complete when the project directory remains independently understan
 
 ## Deployment Milestone
 
-The Compliance Plan Generator does not need to be complete or deployed for that release.
-
-Preview and production hosting will be decided in Phase 4. Every deployment must remain incremental, validated, recorded, and reversible through versioned artifacts and Git history.
+Phase 4 launched the portfolio on GitHub Pages without a public Compliance Plan Generator tool.
 
 ## Long-Term Maintenance Approach
 

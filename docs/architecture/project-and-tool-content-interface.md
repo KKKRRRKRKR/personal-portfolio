@@ -10,7 +10,7 @@ Lifecycle, case-study readiness, live-tool readiness, visibility, and indexabili
 
 Every `ProjectRecord` has a stable slug, title, summary, lifecycle status, public status label, project type, featured flag, visibility, indexability, order, visual contract, case-study state, and independent destination states. A role is optional. Release metadata, validation notes, and disclosure notes are optional structured fields.
 
-Lifecycle status is normalized to `active-development`, `case-study-in-preparation`, `available`, or `archived`. `statusLabel` is the concise public wording and must agree with the normalized status. The Compliance Plan Generator uses `active-development` with the label `In active development`.
+Lifecycle status is normalized to `active-development`, `case-study-in-preparation`, `available`, or `archived`. `statusLabel` is the concise public wording and must agree with the normalized status. The Compliance Plan Generator record uses `active-development` with the public label `In active development`.
 
 Visibility and indexability are separate decisions:
 

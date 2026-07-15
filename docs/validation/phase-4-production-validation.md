@@ -2,11 +2,11 @@
 
 ## Status
 
-Pre-promotion validation is complete. Production deployment identity and final public smoke fields remain pending until the `main` Pages workflow succeeds.
+Complete. The release was promoted from pull request `#1`, deployed from `main`, and validated on the public GitHub Pages URLs.
 
 ## Test identities
 
-- Draft pull request: `#1`
+- Release pull request: `#1` (merged)
 - Preview URL: `https://kkkrrrkrkr.github.io/personal-portfolio/`
 
 ## Portfolio checks
@@ -35,12 +35,11 @@ Portfolio static route output is approximately 9.6-39 KB of HTML per route with 
 - Failed requests: `0`
 - Third-party/external runtime requests: `0`
 
-## Production fields to complete
+## Production results
 
-- Final `main` commit: pending
-- Production workflow run: pending
-- Production deployment ID and timestamp: pending
-- Production Portfolio `index, follow`: pending public confirmation
-- Production sitemap/robots: pending public confirmation
-- Final production browser and network smoke: pending
-- Rollback deployment control/history confirmation: pending
+- Production deployment: `5460619439`, created `2026-07-15T16:35:09Z`, successful `2026-07-15T16:35:24Z`
+- Portfolio metadata: `index, follow` confirmed publicly
+- Production `robots.txt`: allows crawling and advertises the production sitemap
+- Final production browser and network smoke completed `2026-07-15T16:37:06Z`
+- Browser results: console errors `0`, runtime exceptions `0`, failed requests `0`, external runtime requests `0`
+- Rollback: GitHub Pages deployment history and reviewed Git-based rebuild/redeploy path confirmed
