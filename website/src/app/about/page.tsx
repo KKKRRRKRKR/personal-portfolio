@@ -78,8 +78,10 @@ export default function AboutPage() {
                 Traceable compliance planning.
               </h2>
               <p>
-                The Compliance Plan Generator focuses on turning product facts
-                and rule logic into a reviewable draft plan.
+                The Compliance Plan Generator documents an in-development,
+                rule-driven architecture for structuring product facts,
+                applicability logic, unresolved questions, and human-reviewed
+                draft outputs.
               </p>
               <div className="profile-section__links">
                 <TextLink href="/projects/compliance-plan-generator">
