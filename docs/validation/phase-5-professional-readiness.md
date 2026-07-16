@@ -1,0 +1,75 @@
+# Phase 5 Professional Readiness Validation
+
+## Validation scope
+
+This record covers the local release-candidate validation for Phase 5 Professional Readiness Core. Production workflow, deployment, and live-smoke identities are added to the Phase 5 release record only after reviewed promotion to `main`.
+
+## Baseline gate
+
+- Initial branch: `main`
+- Worktree: clean before implementation
+- Remote: `origin/main` matched local `main` after `git fetch --prune origin`
+- Workflow: `.github/workflows/deploy-pages.yml` validates pull requests and deploys `main`
+
+The local historical `codex/phase-4-final-record` branch was inspected without merging. Its unique final Git/deployment closure facts were extracted into `docs/releases/phase-4-closure.md`.
+
+## Deterministic checks
+
+| Check                                                        | Result                                                           |
+| ------------------------------------------------------------ | ---------------------------------------------------------------- |
+| `npm run generate:brand-assets`                              | Passed; generated 1200 x 630 social PNG and 180 x 180 touch icon |
+| `npm run format:check`                                       | Passed with cross-platform line-ending handling                  |
+| `npm run typecheck`                                          | Passed                                                           |
+| `npm run lint`                                               | Passed                                                           |
+| Production `npm run build:deploy`                            | Passed; all 13 static routes generated                           |
+| Production `npm run validate:deploy -- --context=production` | Passed                                                           |
+| Preview `npm run build:deploy`                               | Passed; all 13 static routes generated                           |
+| Preview `npm run validate:deploy -- --context=preview`       | Passed                                                           |
+| `node scripts/browser-smoke.mjs`                             | Passed                                                           |
+| `git diff --check`                                           | Passed                                                           |
+
+The first production validation run identified that reserved routes emitted `noindex, nofollow`. The shared helper was corrected to restore the intended production `noindex, follow` state; the full production and preview builds then passed. The first direct focus assertion used programmatic focus and did not activate `:focus-visible`; it was replaced with an actual keyboard Tab event. A later browser run distinguished expected document-navigation cancellations from genuine resource failures and retained a hard failure for all other network errors.
+
+## Metadata and indexing results
+
+The validator inspected generated HTML for Home, About, Projects, Contact, the Compliance Plan Generator, Technical Notes, and Resume.
+
+- Approved public routes have distinct titles and descriptions.
+- Every route has an absolute canonical URL, Open Graph title, description, URL, site name, type, image, image dimensions, and image alt text.
+- Every route has a large-image social-card declaration.
+- Production public routes are `index, follow`.
+- Preview routes are `noindex, nofollow`; preview `robots.txt` disallows crawling and the preview sitemap is empty.
+- Technical Notes and Resume are `noindex, follow` in production and absent from sitemap and navigation.
+- Production sitemap contains only approved public routes.
+
+## Social preview and icons
+
+- Social preview dimensions: 1200 x 630
+- Social preview type: PNG
+- Social preview SHA-256: `AD3BFD4A48E581E586D5A2CB648EC4B5BAAA2941080D3BF754F4C238F5D36512`
+- Apple touch icon dimensions: 180 x 180
+- Apple touch icon SHA-256: `1F9A978FB1CE73DD50D7E771A27F38837CE7D5622539AE305427B0DF3EF5B4E2`
+- Favicon: static SVG using the same `XG` identity
+- Visual review: passed for monochrome editorial direction, legibility, and absence of private or employer identity
+
+## Browser results
+
+Browser validation completed at `2026-07-16T05:07:53.607Z`.
+
+- Portfolio routes: Home, About, Projects, Contact, the Compliance Plan Generator, Technical Notes, Resume
+- Portfolio viewports: 1440 x 900, 1280 x 800, 1024 x 768, 768 x 1024, 390 x 844
+- Layout: no page-level overflow; one `h1`; main, primary-navigation, and footer landmarks present
+- Accessibility: named visible controls, nonempty image alt text, mobile navigation, keyboard-visible skip-link focus, and Contact placeholders verified
+- Console errors: 0
+- Runtime exceptions: 0
+- Failed resource requests: 0
+- Unexpected external runtime requests: 0
+- Expected navigation aborts during page transitions: 1; excluded from failures by explicit error classification
+
+## Privacy and security boundary
+
+- Contact contains Email, LinkedIn, and GitHub placeholders with no link, button, input, or published destination.
+- No private email, phone, employer identity, location, contact form, backend, API, CMS, account, cookie, analytics, tracking pixel, or telemetry was added.
+- CPG remains `In active development` with no live tool, repository, documentation action, or public-demo claim.
+- Portfolio output has no external runtime script or stylesheet request.
+- No unsupported GitHub Pages security-header claim was added.
