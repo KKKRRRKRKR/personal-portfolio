@@ -33,6 +33,19 @@ Every Portfolio route exports a directory `index.html`, so direct refresh works 
 
 GitHub Pages controls response caching. Next.js immutable assets are content-hashed.
 
+## Phase 5 metadata and browser identity
+
+Phase 5 keeps metadata in the static Next.js build. `website/src/content/site.ts` remains the single environment-aware source for the production site URL, base path, deployment context, social image, and intentionally unavailable Contact destinations. A small typed helper produces route-specific titles, descriptions, canonical URLs, Open Graph fields, Twitter summary-card fields, and robots behavior.
+
+- Production canonical URLs use `NEXT_PUBLIC_SITE_URL` and retain the current GitHub Pages `/personal-portfolio` path.
+- Public asset paths use `NEXT_PUBLIC_BASE_PATH` where browser-relative paths are required.
+- Preview builds remain `noindex, nofollow`; production public routes are `index, follow`; reserved Technical Notes and Resume routes are `noindex, follow` in production.
+- The production sitemap contains only Home, About, Projects, Contact, and indexable public case studies.
+- The shared 1200 x 630 social preview is generated from a checked-in SVG source by a development-only headless-browser script. The generated PNG SHA-256 is `AD3BFD4A48E581E586D5A2CB648EC4B5BAAA2941080D3BF754F4C238F5D36512`.
+- The favicon is a static SVG and the 180 x 180 Apple touch icon is a generated PNG. No runtime image-generation service or production dependency is added.
+
+The architecture remains ready for a later approved custom domain because all absolute metadata URLs derive from `NEXT_PUBLIC_SITE_URL`. Phase 5 does not create a `CNAME`, change DNS, or alter the current production base path.
+
 ## Security and privacy
 
 GitHub Pages does not support repository-defined per-path response headers, so this architecture cannot truthfully claim custom `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, `X-Frame-Options`, or `frame-ancestors` response headers. The Portfolio emits `strict-origin-when-cross-origin` referrer metadata. External new-tab links use `noopener noreferrer`.

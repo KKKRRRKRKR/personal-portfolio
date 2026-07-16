@@ -113,6 +113,7 @@ export interface ProjectRecord {
   index: string;
   title: string;
   summary: string;
+  metadataDescription: string;
   description: string;
   role?: string;
   disciplines: readonly string[];
@@ -142,6 +143,8 @@ const projectRecords = [
     title: "Compliance Plan Generator",
     summary:
       "An in-development, rule-driven system for structuring product inputs, applicability logic, and traceable compliance-planning outputs with mandatory human review.",
+    metadataDescription:
+      "An in-development compliance planning architecture for traceable product inputs, deterministic applicability logic, and mandatory expert review.",
     description:
       "An in-development planning architecture connecting structured product inputs, deterministic applicability logic, missing information, draft outputs, and expert review.",
     disciplines: [

@@ -10,6 +10,13 @@ Phase 4 is complete. The XG Portfolio was promoted through reviewed Git history 
 - GitHub Pages deployment: `5460619439`, successful `2026-07-15T16:35:24Z`
 - Final public browser smoke: passed at `2026-07-15T16:37:06Z`
 
+## Git and final deployment closure
+
+- Documentation closure pull request `#2`: merged as `4de22afdaa3df1f5d45d7287a2027c39a53cf502`
+- Final implementation Pages deployment: `5461094040`, successful `2026-07-15T17:10:23Z`
+- Final full public browser suite: passed `2026-07-15T16:59:22Z`
+- Post-release repository audit: local `main` equaled `origin/main` and the working tree was clean
+
 The temporary Phase-branch Pages deployment was used for the noindex early release candidate and then retired. Pull requests continue to build and validate the preview context without publishing over production; `main` is the production deployment branch.
 
 ## Completed scope
