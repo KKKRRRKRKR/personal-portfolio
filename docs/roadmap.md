@@ -2,11 +2,11 @@
 
 ## Current state
 
-The public MVP is complete. The production Portfolio is deployed from `main` through GitHub Pages.
+The public MVP, custom-domain cutover, and first custom-domain production validation are complete. Production deploys from `main` through GitHub Actions Pages.
 
-Phase 6A custom-domain readiness is complete. [Phase 6B cutover preparation](./roadmap/phase-6b-custom-domain-cutover.md) is in progress in open draft PR #7; it has not been merged or deployed. `gu-xin.com` remains unbound and not live, and the GitHub project Pages URL remains production.
+Phase 6A readiness, [Phase 6B custom-domain cutover](./roadmap/phase-6b-custom-domain-cutover.md), and [Phase 6C production validation and release closure](./validation/phase-6c-production-validation.md) are complete. The canonical production domain is `https://gu-xin.com/`; the former GitHub project URL is a legacy and rollback reference.
 
-- Portfolio: `https://kkkrrrkrkr.github.io/personal-portfolio/`
+- Portfolio: `https://gu-xin.com/`
 - Compliance Plan Generator: public case study only; still in active development
 - Technical Notes and Resume: reserved, noindex routes outside primary navigation
 
@@ -22,7 +22,7 @@ Phase 6A custom-domain readiness is complete. [Phase 6B cutover preparation](./r
 
 - Maintain dependencies, links, accessibility, and public content through small reviewed changes.
 - Keep the Compliance Plan Generator private-tool boundary until its separate public-demo gate is satisfied.
-- Review the Phase 6B cutover pull request, but do not merge it until the documented manual DNS, Pages-binding, verification, and rollback gates are ready.
+- Maintain the custom-domain production and `github-pages` rollback-readiness gates through small reviewed changes.
 - Keep Technical Notes, Resume, and any analytics work separately scoped.
 
-The detailed implementation history remains in [Development Roadmap](./roadmap/development-roadmap.md).
+The detailed implementation history remains in [Development Roadmap](./roadmap/development-roadmap.md), and [Phase 6 Production Closure](./releases/phase-6-production-closure.md).
