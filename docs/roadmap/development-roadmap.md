@@ -16,13 +16,13 @@ The repository has completed the website foundation, the shared `Engineering Evi
 
 The [Phase 4 production release](../releases/portfolio-phase-4-production.md) established the reusable project/tool architecture and validated the first public deployment.
 
-Production is available at `https://kkkrrrkrkr.github.io/personal-portfolio/`.
+Production is available at `https://gu-xin.com/`. The former GitHub project URL is retained only as a legacy and rollback reference.
 
 The Compliance Plan Generator remains in active development. It is not a Phase 4 public-deployment deliverable and must not be presented as complete.
 
-The latest completed execution phase is [Phase 5 - Portfolio Professional Readiness](./phase-5-portfolio-professional-readiness.md). Phase 5 Professional Readiness Core completed in production on 2026-07-16 with route metadata, a social preview, browser identity, public-copy calibration, and stronger release validation, without changing the approved architecture or visual direction. The Phase 5-8 headings below are retained as the historical capability mapping that preceded the current execution rebaseline; their numbering no longer identifies the active release sequence.
+The latest completed execution work is Phase 6 custom-domain production closure. [Phase 6B](./phase-6b-custom-domain-cutover.md) completed the reviewed production-profile switch and custom-domain cutover, and [Phase 6C](../validation/phase-6c-production-validation.md) completed live production validation and release closure on 2026-07-19. The Phase 5-8 headings below are retained as the historical capability mapping that preceded the current execution rebaseline; their numbering no longer identifies the active release sequence.
 
-Formal public Contact destinations, a custom domain, Technical Notes publication, Resume publication, and any Compliance Plan Generator public demonstration remain deferred unless separately approved.
+Formal public Contact destinations, Technical Notes publication, Resume publication, and any Compliance Plan Generator public demonstration remain deferred unless separately approved.
 
 ## Phase Breakdown
 
@@ -88,7 +88,7 @@ Integrate engineering projects through a consistent public case-study model.
 
 ### Legacy Phase 6 - Production Deployment
 
-**Status:** Completed for the public MVP through GitHub Pages. A custom domain remains optional future work.
+**Status:** Completed through GitHub Actions Pages at the verified custom domain.
 
 Release the core portfolio and case studies as the public MVP.
 
@@ -138,7 +138,7 @@ Migration is complete when the project directory remains independently understan
 
 ## Deployment Milestone
 
-Phase 4 launched the portfolio on GitHub Pages without a public Compliance Plan Generator tool.
+Phase 4 launched the portfolio without a public Compliance Plan Generator tool. Phase 6 moved the canonical site to `https://gu-xin.com/` while retaining GitHub Actions Pages. The release is validated, recorded, and reversible through the non-deploying `github-pages` rollback profile and Git history.
 
 ## Long-Term Maintenance Approach
 
