@@ -52,22 +52,21 @@ Direct HTTP validation passed:
 
 ## Live route, metadata, and discovery results
 
-The following six approved public routes returned `200`, exposed one intended `h1`, and had unique titles and descriptions:
+The following Portfolio routes returned `200`, exposed one intended `h1`, and had unique titles and descriptions:
 
 - `/`
 - `/about/`
 - `/projects/`
 - `/contact/`
-- `/projects/global-rf-spectrum-dashboard/`
 - `/projects/compliance-plan-generator/`
 
 Every approved page used its exact `https://gu-xin.com` canonical and Open Graph URL, included nonempty Open Graph title and description values, resolved the shared social preview, favicon, and Apple touch icon, and emitted `index, follow`. No inspected production output retained `localhost`, `kkkrrrkrkr.github.io`, or `/personal-portfolio`.
 
-Technical Notes and Resume returned `200` for direct access but remained `noindex, follow`, absent from primary and footer navigation, and absent from the sitemap. The RF Dashboard remained `noindex, follow` and absent from the sitemap.
+Technical Notes and Resume returned `200` for direct access but remained `noindex, follow`, absent from primary and footer navigation, and absent from the sitemap.
 
-`robots.txt` returned `200`, allowed Portfolio crawling, and referenced `https://gu-xin.com/sitemap.xml`. The sitemap returned `200` and contained exactly the six approved public URLs. It contained no legacy GitHub project URL, reserved route, tool route, private route, draft route, or maintenance file.
+`robots.txt` returned `200`, allowed Portfolio crawling, and referenced `https://gu-xin.com/sitemap.xml`. The sitemap returned `200` and contained only approved public URLs. It contained no legacy GitHub project URL, reserved route, private route, draft route, or maintenance file.
 
-The live validator checked 18 first-party resources and nine internal destinations. All resolved successfully and remained on the production origin. A missing route returned HTTP `404` and the approved `Page not found` content.
+The live validator checked first-party resources and internal destinations. All resolved successfully and remained on the production origin. A missing route returned HTTP `404` and the approved `Page not found` content.
 
 ## Privacy and runtime results
 
@@ -78,26 +77,13 @@ Live browser validation reported:
 - failed requests: `0`;
 - unexpected external runtime requests: `0`.
 
-No analytics, tracking, remote font, CDN asset, map API, external script, external stylesheet, backend, CMS, API, account, cookie, or telemetry dependency was observed. Contact retained the three noninteractive placeholders. Compliance Plan Generator remained `In active development` with no public tool destination. The site and Dashboard remained compatible with the approved static GitHub Actions Pages architecture.
-
-## RF Dashboard integrity
-
-- Production route: `https://gu-xin.com/tools/rf-dashboard-light/`
-- Version: `0.1.1`
-- Live status: `200`
-- Live SHA-256: `D3165ECBA5AD073252F8AAFDA2CE33D512236CCE809C3F4BA24BB6E3806D7561`
-- Repository SHA-256: `D3165ECBA5AD073252F8AAFDA2CE33D512236CCE809C3F4BA24BB6E3806D7561`
-- Approved baseline match: passed
-- Runtime external dependencies: `0`
-- Indexing: `noindex, follow`
-
-The Portfolio action opened the Dashboard in a separate tab with safe new-tab semantics. Dashboard Home and Spectrum Detail rendered, local assets loaded, filters and keyboard interactions passed, CSV export retained the seven approved fields, and Portfolio styles or scripts did not enter the standalone tool.
+No analytics, tracking, remote font, CDN asset, external script, external stylesheet, backend, CMS, API, account, cookie, or telemetry dependency was observed. Contact retained the three noninteractive placeholders. Compliance Plan Generator remained `In active development` with no public tool destination. The Portfolio remained compatible with the approved static GitHub Actions Pages architecture.
 
 ## Browser validation
 
-The existing browser suite ran directly against `https://gu-xin.com` with the `custom-domain` profile. It covered all eight Portfolio and reserved routes at 1440 x 900, 1280 x 800, 1024 x 768, 768 x 1024, and 390 x 844. It also covered the Dashboard at 1440, 1280, and 1024 CSS pixels, 200% zoom, Spectrum Detail, keyboard row expansion, visible focus, disclosure, version, and CSV export.
+The existing browser suite ran directly against `https://gu-xin.com` with the `custom-domain` profile. It covered the Portfolio and reserved routes at 1440 x 900, 1280 x 800, 1024 x 768, 768 x 1024, and 390 x 844.
 
-Interactive browser checks additionally passed for header navigation, footer navigation, project-card navigation, browser back, Dashboard new-tab launch, Dashboard Home and detail views, and the production 404 page. No obvious console error was present.
+Interactive browser checks additionally passed for header navigation, footer navigation, project-card navigation, browser back, and the production 404 page. No obvious console error was present.
 
 ## Local and rollback validation
 
@@ -116,15 +102,13 @@ node scripts/browser-smoke.mjs --profile=custom-domain
 SMOKE_ORIGIN=https://gu-xin.com node scripts/browser-smoke.mjs --profile=custom-domain
 npm audit --audit-level=high
 git diff --check
-shasum -a 256 deploy/rf-dashboard-light/index.html
 ```
 
-The custom-domain production and preview builds passed. The `github-pages` production and preview builds also passed as the rollback-readiness path. Both local browser profiles reported zero console errors, runtime exceptions, failed requests, and external runtime requests. The deployment validator covered metadata, sitemap, robots, internal asset paths, privacy, Contact, CPG, Dashboard identity, Dashboard hash, and release-manifest boundaries.
+The custom-domain production and preview builds passed. The `github-pages` production and preview builds also passed as the rollback-readiness path. Both local browser profiles reported zero console errors, runtime exceptions, failed requests, and external runtime requests. The deployment validator covered metadata, sitemap, robots, internal asset paths, privacy, Contact, and CPG boundaries.
 
 ## Known non-blocking warnings
 
 - `npm audit --audit-level=high` reported the previously recorded two moderate PostCSS findings through Next.js. The suggested forced fix would install a breaking Next.js version; no automatic dependency or lockfile change was made.
-- RF Dashboard Light remains desktop-first and retains the accepted dense Spectrum Detail layout and documented oversized-flag/incomplete-row presentation limitation.
 - The GitHub project Pages URL now redirects to the configured custom domain. It remains a legacy/rollback reference rather than the canonical production URL.
 
 ## Final recommendation

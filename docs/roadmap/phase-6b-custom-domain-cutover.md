@@ -38,7 +38,7 @@ Before pull request `#7` was merged, the controlled cutover confirmed:
 6. CAA readiness is checked: no CAA record is acceptable; if CAA records exist, they must permit Let's Encrypt certificate issuance.
 7. The Phase 6A rollback sequence is reviewed, the `github-pages` rollback profile passes, and the operator is ready to remove the binding and cutover DNS records if rollback is required.
 
-Those conditions were completed for the cutover and revalidated during Phase 6C. Exact GitHub, DNS, HTTP, metadata, browser, and Dashboard evidence is recorded in [Phase 6C Production Validation and Release Closure](../validation/phase-6c-production-validation.md).
+Those conditions were completed for the cutover and revalidated during Phase 6C. Exact GitHub, DNS, HTTP, metadata, and browser evidence is recorded in [Phase 6C Production Validation and Release Closure](../validation/phase-6c-production-validation.md).
 
 ## Cloudflare DNS-only cutover records
 
@@ -71,7 +71,7 @@ The merge triggered the first `custom-domain` production artifact. The completed
 1. The `build`, `github-pages-rollback-readiness`, and `deploy` jobs completed successfully.
 2. GitHub's DNS check and Let's Encrypt certificate provisioning completed before TLS or HTTPS was recorded as ready.
 3. **Enforce HTTPS** was enabled and verified.
-4. `https://gu-xin.com/`, every Portfolio and reserved route, sitemap, robots policies, assets, canonical and Open Graph metadata, the RF Dashboard bytes and export, browser console, and runtime requests passed validation.
+4. `https://gu-xin.com/`, every Portfolio and reserved route, sitemap, robots policies, assets, canonical and Open Graph metadata, browser console, and runtime requests passed validation.
 5. `www.gu-xin.com` redirected to the HTTPS apex.
 
 The existing `https://kkkrrrkrkr.github.io/personal-portfolio/` URL now redirects to the configured custom domain. Phase 6C verified the redirect as a legacy-path behavior rather than a separate production origin.
@@ -86,7 +86,7 @@ If rollback is required:
 4. Remove the four cutover apex `A` records from Cloudflare.
 5. Remove the cutover `www` `CNAME` from Cloudflare.
 6. Retain the GitHub account-level ownership-verification TXT record; it must never be removed during cutover or rollback.
-7. Verify `https://kkkrrrkrkr.github.io/personal-portfolio/`, its routes and assets, and the frozen Dashboard hash after rollback.
+7. Verify `https://kkkrrrkrkr.github.io/personal-portfolio/` and its routes and assets after rollback.
 
 If only application content is faulty while DNS, the Pages binding, and HTTPS are healthy, a reviewed custom-domain artifact rollback may be attempted before the full binding and DNS rollback. The ownership-verification TXT record remains in place in every rollback path.
 
@@ -96,5 +96,3 @@ If only application content is faulty while DNS, the Pages binding, and HTTPS ar
 - Compliance Plan Generator remains in active development with no public demo, repository URL, documentation URL, or production claim.
 - Technical Notes and Resume remain outside navigation and the production sitemap, with the existing production and preview indexing rules.
 - No analytics, telemetry, cookies, CMS, backend, API, or account system is introduced.
-- RF Dashboard Light remains standalone static HTML version `0.1.1`, with its reviewed dataset, seven-field CSV export, visible disclaimer, and `noindex, follow` policy unchanged.
-- Frozen RF Dashboard SHA-256: `D3165ECBA5AD073252F8AAFDA2CE33D512236CCE809C3F4BA24BB6E3806D7561`.

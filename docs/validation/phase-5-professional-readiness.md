@@ -11,7 +11,6 @@ This record covers local release-candidate validation and the final production v
 - Worktree: clean before implementation
 - Remote: `origin/main` matched local `main` after `git fetch --prune origin`
 - Workflow: `.github/workflows/deploy-pages.yml` validates pull requests and deploys `main`
-- Frozen Dashboard SHA-256 before implementation: `D3165ECBA5AD073252F8AAFDA2CE33D512236CCE809C3F4BA24BB6E3806D7561`
 
 The local historical `codex/phase-4-final-record` branch was inspected without merging. Its unique final Git/deployment closure facts were extracted into `docs/releases/phase-4-closure.md`.
 
@@ -29,22 +28,20 @@ The local historical `codex/phase-4-final-record` branch was inspected without m
 | Preview `npm run validate:deploy -- --context=preview`       | Passed                                                           |
 | `node scripts/browser-smoke.mjs`                             | Passed                                                           |
 | `git diff --check`                                           | Passed                                                           |
-| RF artifact hash after build and browser QA                  | Unchanged                                                        |
 
 The first production validation run identified that reserved routes emitted `noindex, nofollow`. The shared helper was corrected to restore the intended production `noindex, follow` state; the full production and preview builds then passed. The first direct focus assertion used programmatic focus and did not activate `:focus-visible`; it was replaced with an actual keyboard Tab event. A later browser run distinguished expected document-navigation cancellations from genuine resource failures and retained a hard failure for all other network errors.
 
 ## Metadata and indexing results
 
-The validator inspected generated HTML for Home, About, Projects, Contact, both project records, Technical Notes, and Resume.
+The validator inspected generated HTML for Home, About, Projects, Contact, the Compliance Plan Generator, Technical Notes, and Resume.
 
-- Six approved public routes have distinct titles and descriptions.
+- Approved public routes have distinct titles and descriptions.
 - Every route has an absolute canonical URL, Open Graph title, description, URL, site name, type, image, image dimensions, and image alt text.
 - Every route has a large-image social-card declaration.
 - Production public routes are `index, follow`.
 - Preview routes are `noindex, nofollow`; preview `robots.txt` disallows crawling and the preview sitemap is empty.
 - Technical Notes and Resume are `noindex, follow` in production and absent from sitemap and navigation.
-- Production sitemap contains exactly the six approved public routes.
-- RF Dashboard remains excluded from the sitemap and remains `noindex, follow`.
+- Production sitemap contains only approved public routes.
 
 ## Social preview and icons
 
@@ -60,12 +57,10 @@ The validator inspected generated HTML for Home, About, Projects, Contact, both 
 
 Browser validation completed at `2026-07-16T05:07:53.607Z`.
 
-- Portfolio routes: Home, About, Projects, Contact, both project records, Technical Notes, Resume
+- Portfolio routes: Home, About, Projects, Contact, the Compliance Plan Generator, Technical Notes, Resume
 - Portfolio viewports: 1440 x 900, 1280 x 800, 1024 x 768, 768 x 1024, 390 x 844
 - Layout: no page-level overflow; one `h1`; main, primary-navigation, and footer landmarks present
 - Accessibility: named visible controls, nonempty image alt text, mobile navigation, keyboard-visible skip-link focus, and Contact placeholders verified
-- Dashboard regression: 1440 x 900, 1280 x 800, 1024 x 768, and 200% zoom at 1024 x 768
-- Dashboard behavior: Home, filters, Spectrum Detail tab, keyboard row expansion, visible focus, disclosure, version, and seven-field CSV export passed
 - Console errors: 0
 - Runtime exceptions: 0
 - Failed resource requests: 0
@@ -78,17 +73,7 @@ Browser validation completed at `2026-07-16T05:07:53.607Z`.
 - No private email, phone, employer identity, location, contact form, backend, API, CMS, account, cookie, analytics, tracking pixel, or telemetry was added.
 - CPG remains `In active development` with no live tool, repository, documentation action, or public-demo claim.
 - Portfolio output has no external runtime script or stylesheet request.
-- Existing safe new-tab behavior for the RF destination remains `noopener noreferrer`.
 - No unsupported GitHub Pages security-header claim was added.
-
-## Frozen Dashboard result
-
-- Product: RF Dashboard Light
-- Version: `0.1.1`
-- Manifest indexing: `noindex, follow`
-- Runtime external dependencies: 0
-- Final local SHA-256: `D3165ECBA5AD073252F8AAFDA2CE33D512236CCE809C3F4BA24BB6E3806D7561`
-- Artifact bytes: unchanged from the Phase 4 production baseline
 
 ## GitHub and production validation
 
@@ -101,8 +86,6 @@ Browser validation completed at `2026-07-16T05:07:53.607Z`.
 - Production URL: `https://kkkrrrkrkr.github.io/personal-portfolio/`
 - Live browser validation: passed at `2026-07-16T05:41:24.630Z`
 
-The live browser suite repeated all eight Portfolio routes at 1440 x 900, 1280 x 800, 1024 x 768, 768 x 1024, and 390 x 844. The Dashboard regression repeated 1440 x 900, 1280 x 800, 1024 x 768, 200% zoom, keyboard interaction, row expansion, and CSV export. It reported zero console errors, runtime exceptions, failed resource requests, navigation aborts, and unexpected external requests.
+The live browser suite repeated the Portfolio and reserved routes at 1440 x 900, 1280 x 800, 1024 x 768, 768 x 1024, and 390 x 844. It reported zero console errors, runtime exceptions, failed resource requests, navigation aborts, and unexpected external requests.
 
-Direct production HTTP inspection confirmed six public HTTP 200 routes, correct route canonicals, complete Open Graph output, absent private destinations, crawlable production robots, a six-route sitemap, excluded reserved/tool routes, HTTP 200 social preview, valid PNG signature, CPG active-development state, noninteractive Contact placeholders, and production `noindex, follow` for Technical Notes and Resume.
-
-The live Dashboard returned HTTP 200, retained the visible 0.1.1 identity, `noindex, follow`, and public reference disclaimer, and matched SHA-256 `D3165ECBA5AD073252F8AAFDA2CE33D512236CCE809C3F4BA24BB6E3806D7561`.
+Direct production HTTP inspection confirmed HTTP 200 for approved public routes, correct route canonicals, complete Open Graph output, absent private destinations, crawlable production robots, a sitemap that excluded reserved routes, HTTP 200 social preview, valid PNG signature, CPG active-development state, noninteractive Contact placeholders, and production `noindex, follow` for Technical Notes and Resume.

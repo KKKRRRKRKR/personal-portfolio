@@ -12,17 +12,17 @@ Each phase should have a clear completion boundary, maintain a deployable websit
 
 ## Current Implementation Rebaseline
 
-The repository has completed the website foundation, the shared `Engineering Evidence Editorial` visual system, and the core pages in the approved current navigation scope: Home, About, Projects, and Contact. The RF Spectrum Dashboard and Compliance Plan Generator also have project-detail structures. Technical Notes and Resume remain reserved routes and future work rather than active navigation destinations.
+The repository has completed the website foundation, the shared `Engineering Evidence Editorial` visual system, and the core pages in the approved current navigation scope: Home, About, Projects, and Contact. The Compliance Plan Generator also has a project-detail route. Technical Notes and Resume remain reserved routes and future work rather than active navigation destinations.
 
-The rebaselined [Phase 4 - RF Dashboard Public Launch Foundation](./phase-4-rf-dashboard-public-launch.md) is complete. It combined public-safe case-study preparation, a reusable project/tool architecture, RF Dashboard Light 0.1.1 production deployment, and release validation without repeating completed Core Pages work.
+The [Phase 4 production release](../releases/portfolio-phase-4-production.md) established the reusable project/tool architecture and validated the first public deployment.
 
-Production is available at `https://gu-xin.com/`, with the standalone Dashboard at `https://gu-xin.com/tools/rf-dashboard-light/`. The former GitHub project URL is retained only as a legacy and rollback reference.
+Production is available at `https://gu-xin.com/`. The former GitHub project URL is retained only as a legacy and rollback reference.
 
 The Compliance Plan Generator remains in active development. It is not a Phase 4 public-deployment deliverable and must not be presented as complete.
 
 The latest completed production work is Phase 6 custom-domain closure. [Phase 6B](./phase-6b-custom-domain-cutover.md) completed the reviewed production-profile switch and custom-domain cutover, and [Phase 6C](../validation/phase-6c-production-validation.md) completed live production validation and release closure on 2026-07-19. [Phase 7A](./phase-7a-public-contact.md) is the next review candidate and activates only the approved Email and GitHub public identity destinations. The Phase 5-8 headings below are retained as the historical capability mapping that preceded the current execution rebaseline; their numbering no longer identifies the active release sequence.
 
-LinkedIn, a contact form or backend, Technical Notes publication, Resume publication, RF Dashboard 0.2, and any Compliance Plan Generator public demonstration remain deferred unless separately approved.
+LinkedIn, a contact form or backend, Technical Notes publication, Resume publication, and any Compliance Plan Generator public demonstration remain deferred unless separately approved.
 
 ## Phase Breakdown
 
@@ -76,16 +76,15 @@ Implement the approved visual system and the core portfolio experience.
 
 ### Legacy Phase 5 - Project Case Studies
 
-**Status:** Partially complete. Both project records are public; RF uses authentic reviewed evidence, while both narratives remain explicitly marked as case studies in preparation.
+**Status:** Partially complete. The Compliance Plan Generator is public and its case study remains in preparation.
 
 Integrate engineering projects through a consistent public case-study model.
 
 - Define project metadata and MDX content model.
-- Publish the Global RF Spectrum Dashboard case study.
 - Publish the Compliance Plan Generator case study.
 - Include approved screenshots, diagrams, validation evidence, and public-safe technical content.
 
-**Completion criteria:** Both case studies follow the standard template, are accessible from the Projects index, contain reviewed technical evidence, and exclude sensitive or proprietary content.
+**Completion criteria:** Published case studies follow the standard template, are accessible from the Projects index, contain reviewed technical evidence, and exclude sensitive or proprietary content.
 
 ### Legacy Phase 6 - Production Deployment
 
@@ -98,15 +97,14 @@ Release the core portfolio and case studies as the public MVP.
 - Add production metadata and social previews.
 - Complete responsive, accessibility, browser, performance, and link reviews.
 
-**Completion criteria:** The main branch deploys successfully to the production domain, the core site and two case studies are publicly available, and the release review has no unresolved critical issues.
+**Completion criteria:** The main branch deploys successfully to the production domain, the core site and approved case studies are publicly available, and the release review has no unresolved critical issues.
 
 ### Legacy Phase 7 - Interactive Engineering Tool Integration
 
-**Status:** Completed for RF Dashboard Light 0.1.1. The Compliance Plan Generator remains outside the public-tool boundary.
+**Status:** Deferred for the Compliance Plan Generator pending its separate public-demo gate.
 
 Add selected interactive engineering experiences without weakening the static-first editorial site.
 
-- Integrate the Global RF Spectrum Dashboard first.
 - Evaluate iframe, standalone deployment, and native component integration against security, performance, accessibility, and maintenance criteria.
 - Expose a Compliance Plan Generator public demonstration only after privacy and proprietary-content review.
 - Keep tool implementation isolated from editorial website content.
@@ -126,25 +124,21 @@ Operate the portfolio as a maintained professional record rather than a one-time
 
 ## MVP Definition
 
-The rebaselined public MVP is a deployed, responsive, and accessible portfolio with Home, About, Projects, and Contact in the approved navigation; the `Engineering Evidence Editorial` visual system; a truthful Global RF Spectrum Dashboard case study; and an accessible RF Dashboard Light public tool or clearly documented public preview. It also includes a truthful Compliance Plan Generator project entry marked as in active development, responsive and accessible portfolio navigation, and public-safe contact paths only when approved.
+The public MVP is a deployed, responsive, and accessible portfolio with Home, About, Projects, and Contact in the approved navigation and the `Engineering Evidence Editorial` visual system. It presents the Compliance Plan Generator as a project in active development and uses only approved public contact paths.
 
 The MVP does not require the Compliance Plan Generator to be deployed or complete, and it does not require Technical Notes or Resume to be active navigation items. Technical Notes, Resume, additional case studies, and CPG public tooling remain later expansion work.
 
 ## Project Migration Strategy
 
-### Global RF Spectrum Dashboard
-
-Maintain the project as a self-contained unit under `projects/rf-spectrum-dashboard/`. First document the project baseline, architecture, data sources, and validation approach locally. Then create a curated portfolio case study that explains the problem, engineering decisions, representative visuals, and results. Publish only assets and details appropriate for a professional audience; retain deeper implementation material in the project documentation or linked source repository.
-
 ### Compliance Plan Generator
 
 Maintain the project as a self-contained unit under `projects/compliance-plan-generator/`. Capture the workflow, domain constraints, system architecture, implementation choices, and evaluation evidence in project-level documentation. Integrate it into the website through a case study focused on the engineering challenge, solution design, and practical outcomes, while keeping sensitive customer, regulatory, or proprietary details out of public content.
 
-For both projects, migration is complete when the project directory remains independently understandable, the portfolio case study follows the standard template, shared visual assets are properly owned, and links between public presentation and technical source material are intentional.
+Migration is complete when the project directory remains independently understandable, the portfolio case study follows the standard template, shared visual assets are properly owned, and links between public presentation and technical source material are intentional.
 
 ## Deployment Milestone
 
-Phase 4 released RF Dashboard Light and the Portfolio connection to it without deploying the Compliance Plan Generator. Phase 6 retained the selected same-site GitHub Actions Pages architecture while moving the canonical host to `https://gu-xin.com/`: the Portfolio uses the root path and the isolated standalone Dashboard uses `/tools/rf-dashboard-light/`. The release is validated, recorded, and reversible through versioned artifacts, the non-deploying `github-pages` rollback profile, and Git history.
+Phase 4 launched the portfolio without a public Compliance Plan Generator tool. Phase 6 moved the canonical site to `https://gu-xin.com/` while retaining GitHub Actions Pages. The release is validated, recorded, and reversible through the non-deploying `github-pages` rollback profile and Git history.
 
 ## Long-Term Maintenance Approach
 

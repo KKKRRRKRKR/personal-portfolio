@@ -4,17 +4,16 @@
 
 **Status:** Custom-domain production cutover and Phase 6C validation completed on 2026-07-19.
 
-The Portfolio and RF Dashboard Light 0.1.1 are now served through GitHub Actions Pages at the canonical production domain:
+The Portfolio is now served through GitHub Actions Pages at the canonical production domain:
 
 - Portfolio: `https://gu-xin.com/`
-- RF Dashboard Light: `https://gu-xin.com/tools/rf-dashboard-light/`
 - Phase 6B pull request: [`#7`](https://github.com/KKKRRRKRKR/personal-portfolio/pull/7)
 - Phase 6B merge commit: `c22ff05e13b771da42f73b8e711840671aa404bc`
 - Phase 6C closure commit: `a114aa3eb997142e3ebe7d3db548995a72fd9910`
 - Production workflow: [`29690637603`](https://github.com/KKKRRRKRKR/personal-portfolio/actions/runs/29690637603)
 - Pages deployment: `5511440038`, successful at `2026-07-19T14:21:34Z`
 
-Phase 6C found no production defect. Application source, content, design, metadata implementation, dependencies, lockfile, and RF Dashboard bytes are unchanged by the closure work.
+Phase 6C found no production defect. Application source, content, design, metadata implementation, dependencies, and lockfile are unchanged by the closure work.
 
 ## Production state
 
@@ -32,28 +31,24 @@ The old `https://kkkrrrkrkr.github.io/personal-portfolio/` project URL is no lon
 
 ## Validation result
 
-All availability, redirect, route, metadata, sitemap, robots, privacy, external-request, Dashboard-integrity, browser, production-build, preview-build, custom-domain, GitHub Pages packaging, and rollback-readiness checks passed. Detailed commands and evidence are recorded in [Phase 6C Production Validation and Release Closure](../validation/phase-6c-production-validation.md).
-
-The live and repository RF Dashboard artifacts both remain SHA-256 `D3165ECBA5AD073252F8AAFDA2CE33D512236CCE809C3F4BA24BB6E3806D7561`.
+All availability, redirect, route, metadata, sitemap, robots, privacy, external-request, browser, production-build, preview-build, custom-domain, GitHub Pages packaging, and rollback-readiness checks passed. Detailed commands and evidence are recorded in [Phase 6C Production Validation and Release Closure](../validation/phase-6c-production-validation.md).
 
 ## Preserved public boundaries
 
 - Contact remains three noninteractive placeholders with no published destination.
 - Compliance Plan Generator remains in active development with no public tool action.
 - Technical Notes and Resume remain unlisted, `noindex, follow`, and absent from the sitemap.
-- RF Dashboard remains isolated, self-contained, `noindex, follow`, and free of runtime external dependencies.
 - Analytics, telemetry, cookies, backend, API, CMS, and accounts remain absent.
 
 ## Rollback posture
 
-The non-deploying `github-pages` production profile passed its build, packaging, metadata, privacy, sitemap, Dashboard-hash, and browser checks after the cutover. A content-only failure can be handled by reverting the affected release through a reviewed pull request and redeploying the appropriate custom-domain artifact.
+The non-deploying `github-pages` production profile passed its build, packaging, metadata, privacy, sitemap, and browser checks after the cutover. A content-only failure can be handled by reverting the affected release through a reviewed pull request and redeploying the appropriate custom-domain artifact.
 
 For a full domain rollback, remove the Pages custom-domain binding when required, remove the four cutover apex `A` records and cutover `www` CNAME, retain the GitHub ownership-verification TXT record, restore the deployable workflow to the validated `github-pages` profile, and verify the legacy project Pages URL. Force pushes and destructive history rewrites remain excluded.
 
 ## Non-blocking warnings
 
 - Two moderate PostCSS findings remain in the locked Next.js dependency graph; the available forced fix is breaking and is deferred to a separate maintenance review.
-- RF Dashboard Light retains its approved desktop-first and dense Spectrum Detail presentation limitations.
 
 ## Release disposition
 

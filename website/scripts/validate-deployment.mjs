@@ -1,4 +1,3 @@
-import { createHash } from "node:crypto";
 import { readFile, readdir, stat } from "node:fs/promises";
 import path from "node:path";
 import process from "node:process";
@@ -16,7 +15,6 @@ const profileName = profileArgument?.split("=")[1];
 const profile = applyDeploymentProfile(profileName, context);
 
 const websiteRoot = process.cwd();
-const repositoryRoot = path.resolve(websiteRoot, "..");
 const outDirectory = path.join(websiteRoot, "out");
 const { basePath, siteUrl } = profile;
 const socialImageUrl = `${siteUrl}/social/xg-social-preview.png`;
@@ -25,7 +23,6 @@ const requiredFiles = [
   "about/index.html",
   "contact/index.html",
   "projects/index.html",
-  "projects/global-rf-spectrum-dashboard/index.html",
   "projects/compliance-plan-generator/index.html",
   "technical-notes/index.html",
   "resume/index.html",
@@ -35,7 +32,6 @@ const requiredFiles = [
   "favicon.svg",
   "icons/apple-touch-icon.png",
   "social/xg-social-preview.png",
-  "tools/rf-dashboard-light/index.html",
 ];
 
 for (const relativePath of requiredFiles) {
@@ -93,11 +89,6 @@ const routeDefinitions = [
   { pathname: "/projects/", file: "projects/index.html", indexable: true },
   { pathname: "/contact/", file: "contact/index.html", indexable: true },
   {
-    pathname: "/projects/global-rf-spectrum-dashboard/",
-    file: "projects/global-rf-spectrum-dashboard/index.html",
-    indexable: true,
-  },
-  {
     pathname: "/projects/compliance-plan-generator/",
     file: "projects/compliance-plan-generator/index.html",
     indexable: true,
@@ -121,34 +112,13 @@ const routeOutputs = new Map(
     ]),
   ),
 );
-const home = routeOutputs.get("/");
 const contact = routeOutputs.get("/contact/");
-const rfProject = routeOutputs.get("/projects/global-rf-spectrum-dashboard/");
 const cpgProject = routeOutputs.get("/projects/compliance-plan-generator/");
 const robots = await readOutput("robots.txt");
 const sitemap = await readOutput("sitemap.xml");
 const socialImage = await readFile(
   path.join(outDirectory, "social", "xg-social-preview.png"),
 );
-const dashboard = await readFile(
-  path.join(outDirectory, "tools/rf-dashboard-light/index.html"),
-);
-const dashboardText = dashboard.toString("utf8");
-const manifest = JSON.parse(
-  await readFile(
-    path.join(
-      repositoryRoot,
-      "deploy",
-      "rf-dashboard-light",
-      "release-manifest.json",
-    ),
-    "utf8",
-  ),
-);
-const dashboardHash = createHash("sha256")
-  .update(dashboard)
-  .digest("hex")
-  .toUpperCase();
 
 function parseAttributes(tag) {
   return new Map(
@@ -188,7 +158,6 @@ function requireCanonical(html, expectedUrl, route) {
   }
 }
 
-const publicDescriptions = new Set();
 const routeDescriptions = new Set();
 const routeTitles = new Set();
 for (const route of routeDefinitions) {
@@ -242,13 +211,6 @@ for (const route of routeDefinitions) {
   }
   routeDescriptions.add(description);
   routeTitles.add(title);
-  if (route.indexable) publicDescriptions.add(description);
-}
-
-if (publicDescriptions.size !== 6) {
-  throw new Error(
-    "Approved public routes must have six distinct descriptions.",
-  );
 }
 
 const pngSignature = "89504e470d0a1a0a";
@@ -262,36 +224,19 @@ if (
   throw new Error("Social preview dimensions must be exactly 1200 x 630.");
 }
 
-if (
-  manifest.product !== "RF Dashboard Light" ||
-  manifest.version !== "0.1.1" ||
-  manifest.indexing !== "noindex, follow" ||
-  manifest.runtimeExternalDependencies !== 0
-) {
-  throw new Error("RF Dashboard release manifest identity changed.");
-}
-
-if (dashboardHash !== manifest.productionSha256) {
-  throw new Error(
-    "Packaged Dashboard hash does not match the release manifest.",
-  );
-}
-
-const combinedPortfolio = `${home}\n${rfProject}\n${cpgProject}`;
+const allPortfolioOutput = [...routeOutputs.values()].join("\n");
 const forbiddenLocalPatterns = [
   /file:\/\//i,
   /localhost(?::\d+)?/i,
   /C:\\Users\\/i,
-  /Demo10_Public_Light/i,
 ];
 
 for (const pattern of forbiddenLocalPatterns) {
-  if (pattern.test(combinedPortfolio)) {
+  if (pattern.test(allPortfolioOutput)) {
     throw new Error(`Local-only value found in public output: ${pattern}`);
   }
 }
 
-const allPortfolioOutput = [...routeOutputs.values()].join("\n");
 const forbiddenPortfolioRuntimePatterns = [
   /<(?:script|iframe|img|source|video|audio)\b[^>]+(?:src|poster)=["']https?:\/\//i,
   /<link\b[^>]+rel=["'](?:stylesheet|preconnect|dns-prefetch|modulepreload|preload)["'][^>]+href=["']https?:\/\//i,
@@ -496,41 +441,10 @@ if (context === "production") {
 } else if (/^Sitemap:/m.test(robots)) {
   throw new Error("Preview robots output must not publish a sitemap URL.");
 }
-for (const excludedPath of [
-  "/technical-notes/",
-  "/resume/",
-  "/tools/rf-dashboard-light/",
-]) {
+for (const excludedPath of ["/technical-notes/", "/resume/"]) {
   if (sitemap.includes(excludedPath)) {
     throw new Error(`Excluded path found in sitemap: ${excludedPath}`);
   }
-}
-
-const forbiddenDashboardPatterns = [
-  /SHURE/i,
-  /Admin Import/i,
-  /Import Unlock/i,
-  /SHURE_Compliance_Tools_Portal/i,
-  /Save Updated HTML/i,
-  /<script[^>]+src=/i,
-  /<link[^>]+rel=["']stylesheet["'][^>]+href=/i,
-  /\bfetch\s*\(/,
-  /XMLHttpRequest/,
-  /WebSocket\s*\(/,
-];
-
-for (const pattern of forbiddenDashboardPatterns) {
-  if (pattern.test(dashboardText)) {
-    throw new Error(`Forbidden Dashboard release pattern found: ${pattern}`);
-  }
-}
-
-if (!/<meta name="robots" content="noindex, follow">/.test(dashboardText)) {
-  throw new Error("Dashboard noindex, follow metadata is missing.");
-}
-
-if (!dashboardText.includes("Public Light 0.1.1")) {
-  throw new Error("Dashboard release version is missing.");
 }
 
 if (/Open (?:CPG|Compliance Plan Generator)/i.test(cpgProject)) {
@@ -560,33 +474,12 @@ if (context === "preview") {
   if (!robots.includes("Disallow: /")) {
     throw new Error("Preview robots policy must disallow crawling.");
   }
-  if (!rfProject.includes("Open Dashboard preview")) {
-    throw new Error("Preview RF action label is missing.");
-  }
 } else {
   if (!robots.includes("Allow: /")) {
     throw new Error("Production robots policy must allow Portfolio crawling.");
   }
-  if (!rfProject.includes("Open RF Dashboard")) {
-    throw new Error("Production RF action label is missing.");
-  }
-  if (rfProject.includes("Open Dashboard preview")) {
-    throw new Error("Preview-only RF label remains in production output.");
-  }
-}
-
-const rfLinkTag = [...rfProject.matchAll(/<a\b[^>]*>/g)]
-  .map((match) => match[0])
-  .find((tag) => tag.includes("/tools/rf-dashboard-light/"));
-
-if (
-  !rfLinkTag?.includes(`href="${siteUrl}/tools/rf-dashboard-light/"`) ||
-  !rfLinkTag?.includes('target="_blank"') ||
-  !rfLinkTag.includes('rel="noopener noreferrer"')
-) {
-  throw new Error("RF external action is missing safe new-tab semantics.");
 }
 
 process.stdout.write(
-  `Validated ${profile.name} ${context} deployment output and Dashboard ${manifest.version} (${dashboardHash}).\n`,
+  `Validated ${profile.name} ${context} deployment output.\n`,
 );

@@ -55,21 +55,19 @@ The Phase 6A locked install completed successfully with npm 11.9.0 and reported 
 - Compliance Plan Generator remains in active development, has no public demo or public destination, exposes no proprietary rule content, requires human review, and does not assign AI final applicability decisions.
 - Technical Notes and Resume remain outside primary and footer navigation. Production metadata is `noindex, follow`; preview metadata is `noindex, nofollow`; both routes remain absent from production and preview sitemaps.
 - No analytics, telemetry, cookies, CMS, backend, API, account system, or external runtime dependency is introduced.
-- RF Dashboard Light remains standalone static HTML, version `0.1.1`, with its public-safe data, seven-field CSV export, visible disclaimer, and `noindex, follow` policy unchanged.
-- Frozen RF Dashboard SHA-256: `D3165ECBA5AD073252F8AAFDA2CE33D512236CCE809C3F4BA24BB6E3806D7561`.
 
 ## Completed cutover sequence
 
 The following separately approved production operation was completed through Phase 6B and validated through Phase 6C. GitHub's published DNS endpoints were reconfirmed at cutover rather than copied from an unverified old runbook.
 
-1. Confirm the latest `main` `github-pages` deployment is healthy, the Phase 6A gates pass, the Dashboard hash matches, and the domain-verification TXT record is still present.
+1. Confirm the latest `main` `github-pages` deployment is healthy, the Phase 6A gates pass, and the domain-verification TXT record is still present.
 2. Prepare and approve a small cutover change that switches only the deployable artifact from the `github-pages` profile to `custom-domain`. Keep the readiness jobs for both profiles. Do not merge it yet.
 3. In repository **Settings → Pages**, save `gu-xin.com` as the custom domain. For an Actions publishing source, do not add a `CNAME` file.
 4. In Cloudflare, add the current GitHub Pages apex records documented by GitHub and add `www` as a `CNAME` directly to `kkkrrrkrkr.github.io` without a repository path. Retain the verification TXT record. Avoid wildcard or conflicting apex/`www` records. Phase 6B requires DNS-only resolution while GitHub validates and provisions the certificate; Cloudflare proxying is excluded from this cutover and would require a separate later review.
 5. Verify public DNS for the apex and `www` names. GitHub notes DNS propagation can take up to 24 hours.
 6. Merge the approved cutover change and allow the `main` workflow to upload only the `custom-domain` root artifact. Do not upload the readiness job's output.
 7. Wait for GitHub's custom-domain DNS check and automatic Let's Encrypt certificate provisioning. GitHub says HTTPS can take up to an hour after configuration, while the **Enforce HTTPS** option can take up to 24 hours to become available. If CAA records exist, ensure they permit `letsencrypt.org`.
-8. Enable **Enforce HTTPS** when available, then verify `https://gu-xin.com/`, every Portfolio and reserved route, the Dashboard route and hash, metadata, sitemap, robots policies, assets, browser console, network requests, and the seven-field CSV export.
+8. Enable **Enforce HTTPS** when available, then verify `https://gu-xin.com/`, every Portfolio and reserved route, metadata, sitemap, robots policies, assets, browser console, and network requests.
 9. Verify `https://www.gu-xin.com/` redirects to the apex. GitHub documents that when the apex is configured as the Pages custom domain and both DNS names are configured correctly, `www` redirects to the apex.
 10. Record the deployed commit, workflow run, DNS evidence, certificate state, redirect result, and production validation. Only then may the migration be marked complete.
 
@@ -81,7 +79,7 @@ Binding the custom domain changed the default `github.io` URL into a redirect to
 2. Revert the deployable workflow to the `github-pages` profile and prepare the known-good project-path artifact.
 3. Remove `gu-xin.com` from repository **Settings → Pages**, then deploy the known-good `github-pages` artifact from `main`.
 4. Remove only the four cutover apex `A` records and the cutover `www` `CNAME` from Cloudflare. Retain the GitHub ownership-verification TXT record.
-5. Verify `https://kkkrrrkrkr.github.io/personal-portfolio/`, all routes and assets, the Dashboard action and SHA-256, metadata, robots, sitemap, console, network, and export behavior.
+5. Verify `https://kkkrrrkrkr.github.io/personal-portfolio/`, all routes and assets, metadata, robots, sitemap, console, and network.
 6. Confirm `gu-xin.com` is no longer represented as live and record the rollback commit, workflow run, DNS state, and validation result.
 
 If only application content is faulty while DNS, Pages binding, and HTTPS are healthy, a reviewed custom-domain artifact rollback may be deployed before removing the binding. If the binding, DNS, or certificate is faulty, use the full rollback above.

@@ -34,7 +34,7 @@ Supporting borders, dividers, and quiet surface fills should use neutral grays c
 
 - Use a responsive centered content container with a consistent spacing scale.
 - Favor single-column reading flows for narrative content and structured two-column layouts only where comparison or metadata benefits from it.
-- Create hierarchy with whitespace and alignment; avoid dense dashboard-like layouts on editorial pages.
+- Create hierarchy with whitespace and alignment; avoid dense layouts on editorial pages.
 - Align page headers, section headings, controls, and content blocks to a coherent grid.
 - Keep project case studies calm and modular, separating context, architecture, evidence, and outcomes into distinct sections.
 - Design mobile layouts as first-class experiences by preserving reading order, touch targets, and essential context.

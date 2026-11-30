@@ -2,7 +2,7 @@ import { TextLink } from "@/components/ui/text-link";
 import type { ProjectWithCaseStudy } from "@/content/projects";
 
 type ProjectRelatedNavigationProps = {
-  relatedProject: ProjectWithCaseStudy;
+  relatedProject?: ProjectWithCaseStudy;
 };
 
 export function ProjectRelatedNavigation({
@@ -13,9 +13,11 @@ export function ProjectRelatedNavigation({
       <p className="project-related-navigation__label">Continue reading</p>
       <div>
         <TextLink href="/projects">Back to all Projects</TextLink>
-        <TextLink href={`/projects/${relatedProject.slug}`}>
-          View {relatedProject.title}
-        </TextLink>
+        {relatedProject ? (
+          <TextLink href={`/projects/${relatedProject.slug}`}>
+            View {relatedProject.title}
+          </TextLink>
+        ) : null}
         <TextLink href="/technical-notes">Technical Notes</TextLink>
       </div>
     </nav>

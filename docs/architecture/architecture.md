@@ -43,7 +43,7 @@ personal-portfolio/
 
 Future engineering projects are integrated as first-class repository units rather than temporary portfolio examples. Each project should have a stable directory under `projects/`, a concise README, and sufficient local documentation to explain how it is run, reviewed, or demonstrated offline.
 
-For example, **Global RF Spectrum Dashboard** can contribute its engineering source and technical documentation under `projects/rf-spectrum-dashboard/`, while the website presents a curated case study that links architecture, visuals, implementation choices, and outcomes. **Compliance Plan Generator** follows the same pattern under `projects/compliance-plan-generator/`, with the portfolio separating concise public-facing storytelling from the project's detailed local materials.
+For example, **Compliance Plan Generator** keeps detailed local materials under `projects/compliance-plan-generator/`, while the website presents a curated case study focused on the engineering decisions and public-safe evidence.
 
 The website should consume project metadata and MDX case-study content through defined interfaces instead of tightly coupling to project internals. This preserves independent project evolution, supports selective publication, and enables new projects to be added through a repeatable workflow:
 

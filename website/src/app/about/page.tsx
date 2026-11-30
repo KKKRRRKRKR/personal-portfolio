@@ -76,21 +76,14 @@ export default function AboutPage() {
               Current portfolio direction
             </p>
             <div className="profile-section__content">
-              <h2 id="portfolio-direction">
-                Two projects, one systems approach.
-              </h2>
+              <h2 id="portfolio-direction">Traceable compliance planning.</h2>
               <p>
-                The Global RF Spectrum Dashboard explores how regional spectrum
-                information can be compared in one navigable working surface.
                 The Compliance Plan Generator documents an in-development,
                 rule-driven architecture for structuring product facts,
                 applicability logic, unresolved questions, and human-reviewed
                 draft outputs.
               </p>
               <div className="profile-section__links">
-                <TextLink href="/projects/global-rf-spectrum-dashboard">
-                  View the RF Spectrum Dashboard
-                </TextLink>
                 <TextLink href="/projects/compliance-plan-generator">
                   View the Compliance Plan Generator
                 </TextLink>

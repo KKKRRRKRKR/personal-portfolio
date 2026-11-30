@@ -61,7 +61,7 @@ Use a large opening title, quiet facts, and a clear statement of evidence availa
 
 ## Image and interface treatment
 
-Real dashboard screens, map views, rule models, structured outputs, and before/after evidence are preferred. Display them large enough to inspect, with an explanatory caption where needed, and do not wrap every image in a decorative card. Until a public-safe asset exists, state that limitation plainly; do not create fake dashboard mockups, stock technical images, abstract technology art, circuit motifs, or random code imagery.
+Real product screens, rule models, structured outputs, and before/after evidence are preferred. Display them large enough to inspect, with an explanatory caption where needed, and do not wrap every image in a decorative card. Until a public-safe asset exists, state that limitation plainly; do not create fictional product mockups, stock technical images, abstract technology art, circuit motifs, or random code imagery.
 
 ## Anti-patterns
 

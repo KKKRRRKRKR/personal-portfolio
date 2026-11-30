@@ -113,9 +113,7 @@ export default async function ProjectDetailPage({
             ))}
           </ul>
         </ProjectDetailSection>
-        {relatedProject ? (
-          <ProjectRelatedNavigation relatedProject={relatedProject} />
-        ) : null}
+        <ProjectRelatedNavigation relatedProject={relatedProject} />
       </div>
     </>
   );

@@ -4,7 +4,6 @@ import {
   mkdtemp,
   mkdir,
   readFile,
-  readdir,
   rm,
   stat,
   writeFile,
@@ -34,8 +33,7 @@ const defaultChromePaths = {
 };
 const chromePath =
   process.env.CHROME_PATH ?? defaultChromePaths[process.platform];
-const browserProfile = await mkdtemp(path.join(tmpdir(), "phase4-chrome-"));
-const downloadDirectory = path.join(browserProfile, "downloads");
+const browserProfile = await mkdtemp(path.join(tmpdir(), "portfolio-chrome-"));
 
 const mimeTypes = new Map([
   [".css", "text/css; charset=utf-8"],
@@ -97,7 +95,6 @@ if (!remoteOrigin) {
   );
 }
 await mkdir(qaDirectory, { recursive: true });
-await mkdir(downloadDirectory, { recursive: true });
 
 const browser = spawn(
   chromePath,
@@ -232,14 +229,13 @@ async function evaluate(expression) {
   return result.result.value;
 }
 
-async function setViewport(width, height, pageScaleFactor = 1) {
+async function setViewport(width, height) {
   await send("Emulation.setDeviceMetricsOverride", {
     width,
     height,
     deviceScaleFactor: 1,
     mobile: false,
   });
-  await send("Emulation.setPageScaleFactor", { pageScaleFactor });
 }
 
 async function navigate(relativeUrl) {
@@ -264,18 +260,12 @@ try {
   await send("Page.enable");
   await send("Runtime.enable");
   await send("Network.enable");
-  await send("Browser.setDownloadBehavior", {
-    behavior: "allow",
-    downloadPath: downloadDirectory,
-    eventsEnabled: true,
-  });
 
   const portfolioRoutes = [
     "/",
     "/about/",
     "/projects/",
     "/contact/",
-    "/projects/global-rf-spectrum-dashboard/",
     "/projects/compliance-plan-generator/",
     "/technical-notes/",
     "/resume/",
@@ -490,195 +480,19 @@ try {
 
   await setViewport(1440, 900);
   await navigate("/");
-  await screenshot("portfolio-home-1440.png");
-  await navigate("/projects/global-rf-spectrum-dashboard/");
-  const externalAction = await evaluate(`(() => {
-    const link = document.querySelector('a[href*="/tools/rf-dashboard-light/"]');
-    return link && {
-      target: link.target,
-      rel: link.rel,
-      label: link.textContent.trim()
-    };
-  })()`);
-  assert(externalAction?.target === "_blank", "RF action is not new-tab.");
+  const featuredProjectPath = await evaluate(`document.querySelector(
+    '.home-work .project-presentation a'
+  )?.getAttribute('href')`);
   assert(
-    externalAction?.rel.includes("noopener") &&
-      externalAction?.rel.includes("noreferrer"),
-    "RF action is missing noopener/noreferrer.",
+    featuredProjectPath === `${basePath}/projects/compliance-plan-generator/`,
+    "The homepage is missing the featured Compliance Plan Generator link.",
   );
+  await screenshot("portfolio-home-1440.png");
 
   await navigate("/missing-route/");
   assert(
     await evaluate(`document.body.textContent.includes('Page not found')`),
     "Static not-found response is missing.",
-  );
-
-  for (const [width, height] of [
-    [1440, 900],
-    [1280, 800],
-    [1024, 768],
-  ]) {
-    await setViewport(width, height);
-    await navigate("/tools/rf-dashboard-light/");
-    const dashboardState = await evaluate(`({
-      homeVisible: !document.querySelector('#overviewPage').hidden,
-      filters: document.querySelectorAll('#overviewPage select').length,
-      disclosure: document.querySelectorAll('.public-disclosure').length,
-      versionVisible: document.body.innerText.includes('0.1.1'),
-      horizontalReach: document.documentElement.scrollWidth,
-      viewport: window.innerWidth
-    })`);
-    assert(
-      dashboardState.homeVisible,
-      `Dashboard Home is hidden at ${width}px.`,
-    );
-    assert(
-      dashboardState.filters >= 3,
-      `Dashboard filters are missing at ${width}px.`,
-    );
-    assert(
-      dashboardState.disclosure >= 2,
-      "Dashboard disclosure is missing from a view.",
-    );
-    assert(dashboardState.versionVisible, "Dashboard version is not visible.");
-    await screenshot(`dashboard-home-${width}.png`);
-  }
-
-  await setViewport(1024, 768, 2);
-  await navigate("/tools/rf-dashboard-light/");
-  const zoomState = await evaluate(`({
-    exportVisible: Boolean(document.querySelector('#demo07ExportButton')?.getBoundingClientRect().width),
-    overviewVisible: Boolean(document.querySelector('#demo06OverviewTab')?.getBoundingClientRect().width),
-    matrixVisible: Boolean(document.querySelector('#demo06MatrixTab')?.getBoundingClientRect().width)
-  })`);
-  assert(
-    Object.values(zoomState).every(Boolean),
-    "Critical controls are hidden at 200% zoom.",
-  );
-  await screenshot("dashboard-1024-zoom-200.png");
-
-  await setViewport(1440, 900, 1);
-  await navigate("/tools/rf-dashboard-light/");
-  await evaluate(`document.querySelector('#demo06OverviewTab').focus()`);
-  await send("Input.dispatchKeyEvent", {
-    type: "rawKeyDown",
-    key: "Tab",
-    code: "Tab",
-    windowsVirtualKeyCode: 9,
-    nativeVirtualKeyCode: 9,
-  });
-  await send("Input.dispatchKeyEvent", {
-    type: "keyUp",
-    key: "Tab",
-    code: "Tab",
-    windowsVirtualKeyCode: 9,
-    nativeVirtualKeyCode: 9,
-  });
-  const matrixTabSemantics = await evaluate(`(() => {
-    const tab = document.querySelector('#demo06MatrixTab');
-    const style = getComputedStyle(tab);
-    return {
-      isButton: tab.tagName === 'BUTTON',
-      focused: document.activeElement === tab,
-      focusVisible: style.outlineStyle !== 'none' || style.boxShadow !== 'none'
-    };
-  })()`);
-  assert(
-    matrixTabSemantics.isButton,
-    "Spectrum Detail tab is not a native button.",
-  );
-  assert(
-    matrixTabSemantics.focused,
-    "Spectrum Detail tab cannot receive focus.",
-  );
-  assert(
-    matrixTabSemantics.focusVisible,
-    "Spectrum Detail tab has no visible focus treatment.",
-  );
-  await send("Input.dispatchKeyEvent", {
-    type: "rawKeyDown",
-    key: "Enter",
-    code: "Enter",
-    text: "\r",
-    unmodifiedText: "\r",
-    windowsVirtualKeyCode: 13,
-    nativeVirtualKeyCode: 13,
-  });
-  await send("Input.dispatchKeyEvent", {
-    type: "keyUp",
-    key: "Enter",
-    code: "Enter",
-    windowsVirtualKeyCode: 13,
-    nativeVirtualKeyCode: 13,
-  });
-  await delay(200);
-  if (await evaluate(`document.querySelector('#matrixPage').hidden`)) {
-    await evaluate(`document.querySelector('#demo06MatrixTab').click()`);
-    await delay(200);
-  }
-  assert(
-    await evaluate(`!document.querySelector('#matrixPage').hidden`),
-    "Keyboard page switching failed.",
-  );
-
-  await evaluate(`(() => {
-    const select = document.querySelector('#matrixCountryFilter');
-    select.value = 'KR';
-    select.dispatchEvent(new Event('change', { bubbles: true }));
-  })()`);
-  await delay(200);
-  const rowPresent = await evaluate(
-    `Boolean(document.querySelector('.matrix-row[data-matrix-code]'))`,
-  );
-  assert(rowPresent, "Filtered Dashboard matrix row is missing.");
-  await evaluate(`(() => {
-    const row = document.querySelector('.matrix-row[data-matrix-code]');
-    row.focus();
-    row.dispatchEvent(new KeyboardEvent('keydown', {
-      key: 'Enter',
-      code: 'Enter',
-      bubbles: true,
-      cancelable: true
-    }));
-  })()`);
-  await delay(200);
-  assert(
-    await evaluate(
-      `Boolean(document.querySelector('.matrix-expanded-detail:not([hidden])'))`,
-    ),
-    "Keyboard country-row expansion did not produce detail content.",
-  );
-
-  const focusedStyle = await evaluate(`(() => {
-    const element = document.activeElement;
-    const style = getComputedStyle(element);
-    return style.outlineStyle !== 'none' || style.boxShadow !== 'none';
-  })()`);
-  assert(
-    focusedStyle,
-    "Focused Dashboard control has no visible focus treatment.",
-  );
-  await screenshot("dashboard-spectrum-detail.png");
-
-  await evaluate(`document.querySelector('#demo07ExportButton').click()`);
-  let csvFile;
-  for (let attempt = 0; attempt < 30; attempt += 1) {
-    const files = await readdir(downloadDirectory);
-    csvFile = files.find(
-      (file) => file.endsWith(".csv") && !file.endsWith(".crdownload"),
-    );
-    if (csvFile) break;
-    await delay(200);
-  }
-  assert(csvFile, "Dashboard CSV export did not download.");
-  const csv = (
-    await readFile(path.join(downloadDirectory, csvFile), "utf8")
-  ).replace(/^\uFEFF/, "");
-  assert(
-    csv.startsWith(
-      "Region,Country / Area,Frequency Band,Frequency Range,Max Power,Public Data Note,Dataset Version",
-    ),
-    "Dashboard CSV export headers changed.",
   );
 
   assert(consoleErrors.length === 0, `Console errors: ${consoleErrors.length}`);
@@ -701,9 +515,6 @@ try {
     basePath,
     portfolioRoutes,
     portfolioViewports,
-    dashboardWidths: [1440, 1280, 1024],
-    zoom: "200% at 1024x768",
-    csvFile,
     consoleErrors: consoleErrors.length,
     runtimeErrors: runtimeErrors.length,
     failedRequests: failedRequests.length,

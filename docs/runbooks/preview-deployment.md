@@ -7,7 +7,6 @@ Reproduce the noindex preview context locally or in pull-request validation. The
 ## Preconditions
 
 - Pull request targets `main`, or a local branch is checked out for equivalent validation.
-- Approved source, candidate, transform, and deployment hashes match the release records.
 - Worktree is clean after the intended commits.
 - The GitHub Pages workflow is enabled for the repository.
 
@@ -33,17 +32,12 @@ node scripts/browser-smoke.mjs --profile=github-pages
 
 Open or update a pull request targeting `main`. `.github/workflows/deploy-pages.yml` builds and validates the preview context but does not upload or deploy it. GitHub Pages is the production target only; use the local static output for visual preview unless a future architecture explicitly provisions an isolated preview host.
 
-## Required public checks
+## Required local preview checks
 
-Open the provider URL and confirm:
+Open the locally served preview and confirm:
 
 - Portfolio `robots.txt` disallows crawling and page metadata is `noindex, nofollow`.
-- Home, About, Projects, Contact, RF detail, CPG detail, reserved routes, and an unknown route respond as documented.
-- RF evidence images load under `/personal-portfolio/projects/`.
-- The RF action says `Open Dashboard preview`, opens a new tab, and uses `noopener noreferrer`.
-- The Dashboard root shows version 0.1.1, release date, disclosure, Home, Spectrum Detail, filters, map, Band Scope, and export.
-- Dashboard metadata is `noindex, follow`.
-- No Import, Admin, Portal, employer brand, private contact, or external runtime request appears.
-- CSV export has the seven approved headers.
+- Home, About, Projects, Contact, CPG detail, reserved routes, and an unknown route respond as documented.
+- No employer branding, private contact details, or unexpected external runtime requests appear.
 
-For the historical Phase 4 early release candidate, record the workflow run/deployment identity, timestamp, response headers, URL, hash, and results in the preview release record. For later pull requests, record the validation workflow identity and local preview results without calling them a public deployment.
+Record the validation workflow identity and local preview results without calling them a public deployment.
