@@ -76,9 +76,7 @@ export default function AboutPage() {
               Current portfolio direction
             </p>
             <div className="profile-section__content">
-              <h2 id="portfolio-direction">
-                Traceable compliance planning.
-              </h2>
+              <h2 id="portfolio-direction">Traceable compliance planning.</h2>
               <p>
                 The Compliance Plan Generator documents an in-development,
                 rule-driven architecture for structuring product facts,

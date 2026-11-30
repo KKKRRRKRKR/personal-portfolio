@@ -9,7 +9,7 @@ import { createPageMetadata } from "@/content/metadata";
 export const metadata: Metadata = createPageMetadata({
   title: "Projects",
   description:
-    "Selected engineering work in RF spectrum review and traceable compliance planning, with authentic evidence and explicit project boundaries.",
+    "Selected engineering work in compliance planning, covering system design, engineering decisions, and current project boundaries.",
   pathname: "/projects",
 });
 
@@ -17,7 +17,7 @@ export default function ProjectsPage() {
   return (
     <>
       <PageIntro
-        description="Engineering systems for spectrum review, compliance planning, and decisions that need a clear trail from input to outcome."
+        description="Engineering systems for compliance planning and decisions that need a clear trail from input to outcome."
         eyebrow="Selected work"
         title="Projects"
       />
@@ -29,7 +29,8 @@ export default function ProjectsPage() {
           <div className="projects-register__header">
             <p className="eyebrow">Project index</p>
             <p className="projects-register__count" id="project-register-title">
-              {publicProjects.length} selected projects
+              {publicProjects.length} selected{" "}
+              {publicProjects.length === 1 ? "project" : "projects"}
             </p>
           </div>
           <div className="projects-register__list">

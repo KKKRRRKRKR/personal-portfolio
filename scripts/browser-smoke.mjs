@@ -33,7 +33,7 @@ const defaultChromePaths = {
 };
 const chromePath =
   process.env.CHROME_PATH ?? defaultChromePaths[process.platform];
-const browserProfile = await mkdtemp(path.join(tmpdir(), "phase4-chrome-"));
+const browserProfile = await mkdtemp(path.join(tmpdir(), "portfolio-chrome-"));
 
 const mimeTypes = new Map([
   [".css", "text/css; charset=utf-8"],
@@ -480,6 +480,13 @@ try {
 
   await setViewport(1440, 900);
   await navigate("/");
+  const featuredProjectPath = await evaluate(`document.querySelector(
+    '.home-work .project-presentation a'
+  )?.getAttribute('href')`);
+  assert(
+    featuredProjectPath === `${basePath}/projects/compliance-plan-generator/`,
+    "The homepage is missing the featured Compliance Plan Generator link.",
+  );
   await screenshot("portfolio-home-1440.png");
 
   await navigate("/missing-route/");
