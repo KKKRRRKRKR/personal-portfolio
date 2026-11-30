@@ -9,7 +9,7 @@ import { createPageMetadata } from "@/content/metadata";
 export const metadata: Metadata = createPageMetadata({
   title: "XG - Engineering systems and selected work",
   description:
-    "Engineering projects and technical systems for spectrum review, compliance planning, and decisions that need a clear trail from input to outcome.",
+    "Engineering projects and technical systems for traceable compliance planning and product decisions.",
   pathname: "/",
   absoluteTitle: true,
 });

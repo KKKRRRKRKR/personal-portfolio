@@ -1,6 +1,6 @@
 # Personal Engineering Portfolio
 
-This repository contains the deployed XG engineering portfolio and its public-safe project records. The production site is available at `https://kkkrrrkrkr.github.io/personal-portfolio/`.
+This repository contains the deployed XG engineering portfolio and its public-safe project records. The production site is available at `https://gu-xin.com/`.
 
 ## Featured project
 
@@ -26,4 +26,4 @@ Phase 4 public launch is complete. The Portfolio is deployed and the Compliance 
 
 ## Links
 
-- Portfolio: `https://kkkrrrkrkr.github.io/personal-portfolio/`
+- Portfolio: `https://gu-xin.com/`

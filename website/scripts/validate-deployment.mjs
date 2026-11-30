@@ -441,10 +441,7 @@ if (context === "production") {
 } else if (/^Sitemap:/m.test(robots)) {
   throw new Error("Preview robots output must not publish a sitemap URL.");
 }
-for (const excludedPath of [
-  "/technical-notes/",
-  "/resume/",
-]) {
+for (const excludedPath of ["/technical-notes/", "/resume/"]) {
   if (sitemap.includes(excludedPath)) {
     throw new Error(`Excluded path found in sitemap: ${excludedPath}`);
   }
